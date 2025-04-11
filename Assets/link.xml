@@ -1,0 +1,14 @@
+<linker>
+    <assembly fullname="Assembly-CSharp">
+        <type fullname="LuaScriptRunner" preserve="all" />
+        <type fullname="LuaCommandManager" preserve="all" />
+    </assembly>
+    <assembly fullname="MoonSharp.Interpreter">
+        <type fullname="MoonSharp.Interpreter.Script" preserve="all" />
+        <type fullname="MoonSharp.Interpreter.DynValue" preserve="all" />
+        <type fullname="MoonSharp.Interpreter.Coroutine" preserve="all" />
+        <type fullname="MoonSharp.Interpreter.CoroutineState" preserve="all" />
+        <type fullname="MoonSharp.Interpreter.Interop.*" preserve="all" />
+        <type fullname="MoonSharp.Interpreter.*" preserve="all" />
+    </assembly>
+</linker>
