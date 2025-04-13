@@ -28,6 +28,10 @@ window.robot = {
     MoveDown: () => enqueueCommand(() => unityInstance.SendMessage("GameLogicManager", "MoveAvatarFromJS", "down")),
     MoveLeft: () => enqueueCommand(() => unityInstance.SendMessage("GameLogicManager", "MoveAvatarFromJS", "left")),
     MoveRight: () => enqueueCommand(() => unityInstance.SendMessage("GameLogicManager", "MoveAvatarFromJS", "right")),
+    RotateLeft: () => enqueueCommand(() => unityInstance.SendMessage("GameLogicManager", "MoveAvatarFromJS", "rotate_left")),
+    RotateRight: () => enqueueCommand(() => unityInstance.SendMessage("GameLogicManager", "MoveAvatarFromJS", "rotate_right")),
+    MoveForward: () => enqueueCommand(() => unityInstance.SendMessage("GameLogicManager", "MoveAvatarFromJS", "forward")),
+    MoveBackward: () => enqueueCommand(() => unityInstance.SendMessage("GameLogicManager", "MoveAvatarFromJS", "backward")),
 };
 
 

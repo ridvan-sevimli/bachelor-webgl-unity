@@ -14,6 +14,9 @@ public class GameController : MonoBehaviour
 
     private Vector3Int avatarCell;
 
+    private enum Facing { Up, Right, Down, Left }
+    private Facing currentFacing = Facing.Down; // Default facing
+
     public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
     {
         this.avatar = avatar;
@@ -30,14 +33,50 @@ public class GameController : MonoBehaviour
             return;
         }
 
-        Vector3Int directionVector;
+        Vector3Int directionVector = Vector3Int.zero;
 
         switch (direction.ToLower())
         {
-            case "up": directionVector = Vector3Int.up; SetAvatarFacing("back"); break;
-            case "down": directionVector = Vector3Int.down; SetAvatarFacing("front"); break;
-            case "left": directionVector = Vector3Int.left; SetAvatarFacing("left"); break;
-            case "right": directionVector = Vector3Int.right; SetAvatarFacing("right"); break;
+            case "up":
+                directionVector = Vector3Int.up;
+                currentFacing = Facing.Up;
+                SetAvatarFacing("back");
+                break;
+
+            case "down":
+                directionVector = Vector3Int.down;
+                currentFacing = Facing.Down;
+                SetAvatarFacing("front");
+                break;
+
+            case "left":
+                directionVector = Vector3Int.left;
+                currentFacing = Facing.Left;
+                SetAvatarFacing("left");
+                break;
+
+            case "right":
+                directionVector = Vector3Int.right;
+                currentFacing = Facing.Right;
+                SetAvatarFacing("right");
+                break;
+
+            case "rotate_right":
+                RotateFacing(false);
+                return;
+
+            case "rotate_left":
+                RotateFacing(true);
+                return;
+
+            case "forward":
+                MoveRelative(true);
+                return;
+
+            case "backward":
+                MoveRelative(false);
+                return;
+
             default:
                 Debug.LogWarning($"Unknown direction command: '{direction}'");
                 return;
@@ -54,7 +93,62 @@ public class GameController : MonoBehaviour
         avatarCell = targetCell;
         avatar.position = tilemap.GetCellCenterWorld(targetCell);
     }
-    
+
+    private void MoveRelative(bool forward)
+    {
+        Vector3Int moveVector = GetMoveVector(forward ? currentFacing : Opposite(currentFacing));
+        Vector3Int targetCell = avatarCell + moveVector;
+
+        if (blockedCells != null && blockedCells.Contains(targetCell))
+        {
+            Debug.Log($"Movement blocked at: {targetCell}");
+            return;
+        }
+
+        avatarCell = targetCell;
+        avatar.position = tilemap.GetCellCenterWorld(targetCell);
+    }
+
+    private Vector3Int GetMoveVector(Facing facing)
+    {
+        return facing switch
+        {
+            Facing.Up => Vector3Int.up,
+            Facing.Right => Vector3Int.right,
+            Facing.Down => Vector3Int.down,
+            Facing.Left => Vector3Int.left,
+            _ => Vector3Int.zero
+        };
+    }
+
+    private Facing Opposite(Facing facing)
+    {
+        return (Facing)(((int)facing + 2) % 4);
+    }
+
+    private void RotateFacing(bool clockwise)
+    {
+        currentFacing = clockwise
+            ? (Facing)(((int)currentFacing + 1) % 4)
+            : (Facing)(((int)currentFacing + 3) % 4);
+
+        switch (currentFacing)
+        {
+            case Facing.Up:
+                SetAvatarFacing("back");
+                break;
+            case Facing.Right:
+                SetAvatarFacing("right");
+                break;
+            case Facing.Down:
+                SetAvatarFacing("front");
+                break;
+            case Facing.Left:
+                SetAvatarFacing("left");
+                break;
+        }
+    }
+
     private void SetAvatarFacing(string direction)
     {
         Avatar avatarScript = avatar.GetComponent<Avatar>();
