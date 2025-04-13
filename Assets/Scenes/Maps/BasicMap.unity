@@ -4156,6 +4156,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e37446ce50e640a1ac8a1160a2e4242c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  frontSprite: {fileID: -2690792559708188323, guid: ba54734bb04b34023bbde9f503e96019, type: 3}
+  backSprite: {fileID: -1613666475, guid: ef8a65ec3f3cb422f8816fa30634a8cb, type: 3}
+  leftSprite: {fileID: -2208510542369132325, guid: b9cdbe43df89242ada9c8be886150250, type: 3}
+  rightSprite: {fileID: -7615566, guid: 521faa3cb6d814ed3a8af6dc0521ed0f, type: 3}
 --- !u!212 &633125579
 SpriteRenderer:
   m_ObjectHideFlags: 0

@@ -31,6 +31,8 @@ public class GameLogicManager : MonoBehaviour
     private Vector3Int startCell = initialVector;
     private Vector3Int endCell = initialVector;
     public HashSet<Vector3Int> blockedCells = new();
+    private GameController gameController => _gameController != null ? _gameController : FindOrCreateGameController();
+    private GameController _gameController;
 
     void Awake()
     {
@@ -57,34 +59,7 @@ public class GameLogicManager : MonoBehaviour
             return;
         }
 
-        Vector3Int targetCell = tilemap.WorldToCell(avatar.position);
-
-        switch (direction.ToLower())
-        {
-            case "up":
-                targetCell += Vector3Int.up;
-                break;
-            case "down":
-                targetCell += Vector3Int.down;
-                break;
-            case "left":
-                targetCell += Vector3Int.left;
-                break;
-            case "right":
-                targetCell += Vector3Int.right;
-                break;
-            default:
-                Debug.LogWarning($"Unbekannter Befehl aus JS: '{direction}'");
-                return;
-        }
-
-        if (blockedCells.Contains(targetCell))
-        {
-            Debug.Log($"Bewegung blockiert: {targetCell}");
-            return;
-        }
-        
-        moveAvatar(targetCell);
+        gameController?.MoveAvatar(direction);
     }
     
     void Update()
@@ -230,6 +205,26 @@ public class GameLogicManager : MonoBehaviour
         Debug.Log("Registering registerAvatar...");
         if (obj == null) throw new ArgumentNullException(nameof(obj), "Avatar GameObject is null.");
         avatar = obj.transform;
+    }
+    
+    private GameController FindOrCreateGameController()
+    {
+        if (_gameController != null) return _gameController;
+
+        _gameController = FindFirstObjectByType<GameController>();
+
+        if (_gameController == null)
+        {
+            GameObject controllerObj = new GameObject("GameController");
+            _gameController = controllerObj.AddComponent<GameController>();
+        }
+
+        if (isReady())
+        {
+            _gameController.Initialize(avatar, tilemap, blockedCells);
+        }
+
+        return _gameController;
     }
 
     private void moveAvatar(Vector3Int cellPosition)
