@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 04d9ee740c4e143d380226cbe30c764d
-timeCreated: 1475786653
-licenseType: Store
+guid: 48d8c31374439a44dab236225fc4fb51
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Debugging/DebuggerCaps.cs
-  uploadId: 141783

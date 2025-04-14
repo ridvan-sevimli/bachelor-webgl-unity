@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: b0ca8870651834b14b0d156d519c4fd5
-timeCreated: 1475786655
-licenseType: Store
+guid: 6622b4c30f5b4064ab0faf39b8983b6d
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/VM/CallStackItem.cs
-  uploadId: 141783

@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 3ad85406d968d4e16b8f8bbb261c515e
-timeCreated: 1476432880
-licenseType: Store
+guid: 842f93e3150f3434daf248c77a0a4d08
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Interop/StandardDescriptors/StandardEnumUserDataDescriptor.cs
-  uploadId: 141783

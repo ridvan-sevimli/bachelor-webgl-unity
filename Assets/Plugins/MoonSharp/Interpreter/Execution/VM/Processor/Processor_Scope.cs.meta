@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 844ac2c7bb2c44b2984dc9a12fc56249
-timeCreated: 1475786654
-licenseType: Store
+guid: a019057c0657d874b8799698d8cceb16
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/VM/Processor/Processor_Scope.cs
-  uploadId: 141783

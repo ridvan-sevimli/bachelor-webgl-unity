@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: cea61ff404d734620ac74f0d77cbf723
-timeCreated: 1475786655
-licenseType: Store
+guid: 748f6a0ca3ead794f90afc2ccc9d8034
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Expressions/UnaryOperatorExpression.cs
-  uploadId: 141783

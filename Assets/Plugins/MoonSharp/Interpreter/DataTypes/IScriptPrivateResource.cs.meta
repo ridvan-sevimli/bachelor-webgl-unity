@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 3a91440692a5f477cbbcda0519a017e2
-timeCreated: 1475786653
-licenseType: Store
+guid: df9a27b67bce27f4a863834ae592d623
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/DataTypes/IScriptPrivateResource.cs
-  uploadId: 141783

@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 6951b5c7d34424ebc93855f3a8e6abd0
-timeCreated: 1475786654
-licenseType: Store
+guid: 6075ee976eb2e284b980db24f011d1b2
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Lexer/TokenType.cs
-  uploadId: 141783

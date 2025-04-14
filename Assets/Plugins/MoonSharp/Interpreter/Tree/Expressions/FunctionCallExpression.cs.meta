@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 3fa461df57eb84d5f9427189139597c9
-timeCreated: 1475786653
-licenseType: Store
+guid: c367f3907bf92ad48b50f1ac88026d69
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Expressions/FunctionCallExpression.cs
-  uploadId: 141783

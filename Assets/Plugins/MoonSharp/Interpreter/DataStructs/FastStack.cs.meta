@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 56e96f413de90402ab09850b6f0595bb
-timeCreated: 1475786654
-licenseType: Store
+guid: fbcba1cca1ed66f4e9669925b5679454
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/DataStructs/FastStack.cs
-  uploadId: 141783

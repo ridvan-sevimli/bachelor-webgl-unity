@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 2d6e9b8cd186543aca616a6ab3ee89d7
-timeCreated: 1475786653
-licenseType: Store
+guid: d6e21aaaab8b8cb4d9a4e599028b6baa
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Interop/LuaStateInterop/LuaBase.cs
-  uploadId: 141783

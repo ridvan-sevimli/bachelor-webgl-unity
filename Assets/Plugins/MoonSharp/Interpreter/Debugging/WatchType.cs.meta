@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 860273ba9b80a4a1593d49aa6f635dc5
-timeCreated: 1475786654
-licenseType: Store
+guid: 13a0bdc19616ba74694b3292f570e94d
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Debugging/WatchType.cs
-  uploadId: 141783

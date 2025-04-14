@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: b3b971ba440d24e91a6ff0bc9e306d59
-timeCreated: 1475786655
-licenseType: Store
+guid: d2da1855b8ae91a4f9ef3e494e61439b
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/CoreLib/MetaTableModule.cs
-  uploadId: 141783

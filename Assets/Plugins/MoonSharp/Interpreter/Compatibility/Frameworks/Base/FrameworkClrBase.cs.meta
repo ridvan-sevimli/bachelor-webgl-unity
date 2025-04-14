@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 0bbb9dec367acb94dbebde49d3745c4d
-timeCreated: 1476432876
-licenseType: Store
+guid: d62b0383962dde44bb9ce9580738f340
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Compatibility/Frameworks/Base/FrameworkClrBase.cs
-  uploadId: 141783

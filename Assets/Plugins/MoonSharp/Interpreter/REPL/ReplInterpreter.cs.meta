@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: cf481bf6781294381b77d6aadecbd712
-timeCreated: 1475786655
-licenseType: Store
+guid: c3702ff5925595a49843115037255ef9
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/REPL/ReplInterpreter.cs
-  uploadId: 141783

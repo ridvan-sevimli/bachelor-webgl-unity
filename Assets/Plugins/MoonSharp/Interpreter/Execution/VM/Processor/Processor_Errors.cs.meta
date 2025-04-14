@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 2c4f89d27a6dc4f6c9b4b047b14ad0ae
-timeCreated: 1475786653
-licenseType: Store
+guid: 2cfdb413578c1e14fa1c53d82ff6d608
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/VM/Processor/Processor_Errors.cs
-  uploadId: 141783

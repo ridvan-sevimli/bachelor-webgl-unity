@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: e090b4783b83443f7959adaeebbd831c
-timeCreated: 1475786656
-licenseType: Store
+guid: 21dcbf05b605c854883dc92f58ec1279
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Serialization/Json/JsonTableConverter.cs
-  uploadId: 141783

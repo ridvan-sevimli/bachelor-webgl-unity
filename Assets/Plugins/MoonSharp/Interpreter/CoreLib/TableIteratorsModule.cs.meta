@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 8fb696693dc174ef7b58af6c5943ee38
-timeCreated: 1475786654
-licenseType: Store
+guid: b3e3f1700a9dc714390e04497a72921e
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/CoreLib/TableIteratorsModule.cs
-  uploadId: 141783

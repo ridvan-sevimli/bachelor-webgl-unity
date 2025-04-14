@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 26b87a1b8116245ab9e9c873ab2c815f
-timeCreated: 1475786653
-licenseType: Store
+guid: f54b24411a1b5ca418ab7316d2890005
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Expressions/TableConstructor.cs
-  uploadId: 141783

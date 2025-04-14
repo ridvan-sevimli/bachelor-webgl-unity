@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 292c9066bc68e43159ce78722a01c6ad
-timeCreated: 1475786653
-licenseType: Store
+guid: 37b64e0307676fa45a214b74ad420417
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/DataTypes/Table.cs
-  uploadId: 141783

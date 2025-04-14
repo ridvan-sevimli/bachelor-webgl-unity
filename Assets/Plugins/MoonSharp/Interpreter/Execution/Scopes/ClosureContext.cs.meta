@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 72b8addb6dc01451c9f00b9e3fa6e99c
-timeCreated: 1475786654
-licenseType: Store
+guid: c6cae5f763e16d4499ae9370a137dd1d
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/Scopes/ClosureContext.cs
-  uploadId: 141783

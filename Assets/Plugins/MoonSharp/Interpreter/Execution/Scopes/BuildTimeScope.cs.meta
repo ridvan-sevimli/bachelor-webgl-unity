@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: dbaced08cc4ed4cd1a9f03e23721587e
-timeCreated: 1475786656
-licenseType: Store
+guid: 2a4dbbfa9e665f8459797659370d81ad
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/Scopes/BuildTimeScope.cs
-  uploadId: 141783

@@ -1,13 +1,13 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 using UnityEngine.Tilemaps;
 using UnityEngine.SceneManagement;
-using UnityEditor;
-using UnityEngine.UI;
 using MoonSharp.Interpreter;
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using UI;
+#if UNITY_EDITOR
+using MoonSharp.Interpreter.Serialization; // needed for DUMP
+#endif
 
 [DefaultExecutionOrder(-2)]
 public class GameLogicManager : MonoBehaviour
@@ -33,7 +33,8 @@ public class GameLogicManager : MonoBehaviour
     public HashSet<Vector3Int> blockedCells = new();
     private GameController gameController => _gameController != null ? _gameController : FindOrCreateGameController();
     private GameController _gameController;
-
+    Script scriptEngine;
+    
     void Awake()
     {
         if (Instance == null)
@@ -44,10 +45,29 @@ public class GameLogicManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        
+        // reference dumped code, so it doesnt get stripped
+        MyNamespace.MyClass.Initialize();
     }
 
     public void Start()
     {
+        UserData.RegisterAssembly();
+        scriptEngine = new Script();
+        //This here is the function we need to set the type to be able to instantiate. I know, it's global, but it lets us use
+        //the methods and UnityEngine functions with ease from Lua.
+        scriptEngine.Globals.Set("LuaAPI", UserData.Create(ScriptableObject.CreateInstance(typeof(LuaAPI))));
+
+        // make hardwire dump (otherwise stuff get stripped on build)
+        // then call moonsharp to generate c# class https://www.moonsharp.org/hardwire.html
+#if UNITY_EDITOR
+
+        Table dump = UserData.GetDescriptionOfRegisteredTypes(true);
+        var outpath = Application.dataPath + "/Scripts/Dump/testdump.lua";
+        print(outpath);
+        System.IO.File.WriteAllText(outpath, dump.Serialize());
+#endif
+
         LoadMapScene();
     }
     
@@ -249,6 +269,17 @@ public class GameLogicManager : MonoBehaviour
 
     public void onRun(string code)
     {
-        // TODO
+        if (!isReady()) return;
+
+        try
+        {
+            scriptEngine.DoString(code);
+        }
+        catch (ScriptRuntimeException ex)
+        {
+            Debug.LogError("Lua Error: " + ex.DecoratedMessage);
+        }
     }
 }
+
+

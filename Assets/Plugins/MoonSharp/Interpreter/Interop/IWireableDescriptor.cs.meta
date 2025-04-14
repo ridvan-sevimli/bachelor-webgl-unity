@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: ed0502d7d281c4d02b2a73333e63b2e8
-timeCreated: 1475786656
-licenseType: Store
+guid: 7e37c98190bc4b14fbc85c9f5e22ce20
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Interop/IWireableDescriptor.cs
-  uploadId: 141783

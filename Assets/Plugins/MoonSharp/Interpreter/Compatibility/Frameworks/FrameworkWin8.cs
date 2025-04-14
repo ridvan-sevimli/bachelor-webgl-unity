@@ -32,12 +32,12 @@ namespace MoonSharp.Interpreter.Compatibility.Frameworks
 
 		public override EventInfo[] GetEvents(Type type)
 		{
-			return SafeArray(GetTypeInfoFromType(type).DeclaredEvents);
+			return SafeArray(type.GetRuntimeEvents());
 		}
 
 		public override FieldInfo[] GetFields(Type type)
 		{
-			return SafeArray(GetTypeInfoFromType(type).DeclaredFields);
+			return SafeArray(type.GetRuntimeFields());
 		}
 
 		public override Type[] GetGenericArguments(Type type)
@@ -60,15 +60,14 @@ namespace MoonSharp.Interpreter.Compatibility.Frameworks
 			return SafeArray(GetTypeInfoFromType(t).ImplementedInterfaces);
 		}
 
-
 		public override MethodInfo GetMethod(Type type, string name)
 		{
-			return GetTypeInfoFromType(type).GetDeclaredMethod(name);
+			return type.GetRuntimeMethods().FirstOrDefault(mi => mi.Name == name);
 		}
 
 		public override MethodInfo[] GetMethods(Type type)
 		{
-			return SafeArray(GetTypeInfoFromType(type).DeclaredMethods);
+			return SafeArray(type.GetRuntimeMethods());
 		}
 
 		public override Type[] GetNestedTypes(Type type)
@@ -78,12 +77,12 @@ namespace MoonSharp.Interpreter.Compatibility.Frameworks
 
 		public override PropertyInfo[] GetProperties(Type type)
 		{
-			return SafeArray(GetTypeInfoFromType(type).DeclaredProperties);
+			return SafeArray(type.GetRuntimeProperties());
 		}
 
 		public override PropertyInfo GetProperty(Type type, string name)
 		{
-			return GetTypeInfoFromType(type).GetDeclaredProperty(name);
+			return type.GetRuntimeProperty(name);
 		}
 
 		public override MethodInfo GetRemoveMethod(EventInfo ei)
@@ -120,39 +119,14 @@ namespace MoonSharp.Interpreter.Compatibility.Frameworks
 			return str.Contains(chr);
 		}
 
-		private static MethodInfo GetMethodEx(Type t, string name, Type[] parameters)
-		{
-			var ti = t.GetTypeInfo();
-			var methods = ti.GetDeclaredMethods(name);
-			foreach (var m in methods)
-			{
-				var plist = m.GetParameters();
-				bool match = true;
-				foreach (var param in plist)
-				{
-					bool valid = true;
-					if (parameters != null)
-					{
-						foreach (var ptype in parameters)
-							valid &= ptype == param.ParameterType;
-					}
-					match &= valid;
-				}
-				if (match)
-					return m;
-			}
-			return null;
-		}
-
-
 		public override MethodInfo GetMethod(Type resourcesType, string name, Type[] types)
 		{
-			return GetMethodEx(resourcesType, name, types);
+			return resourcesType.GetRuntimeMethod(name, types);
 		}
 
 		public override Type[] GetAssemblyTypes(Assembly asm)
 		{
-			return SafeArray(asm.ExportedTypes);
+			return SafeArray(asm.DefinedTypes.Select(ti => ti.AsType()));
 		}
 
 	}

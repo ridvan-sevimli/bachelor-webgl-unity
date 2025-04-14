@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 908e6665aa8a94114b90c8061da39a21
-timeCreated: 1475786654
-licenseType: Store
+guid: 69fed0fd8fa69624dae1ebefbd6ed5b9
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Statements/ScopeBlockStatement.cs
-  uploadId: 141783

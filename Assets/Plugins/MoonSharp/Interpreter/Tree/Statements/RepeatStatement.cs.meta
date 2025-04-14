@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 53c80ada0f4af4f728ba10d35256441d
-timeCreated: 1475786654
-licenseType: Store
+guid: bd2966bd4e33a5043a099f660325f5f1
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Statements/RepeatStatement.cs
-  uploadId: 141783

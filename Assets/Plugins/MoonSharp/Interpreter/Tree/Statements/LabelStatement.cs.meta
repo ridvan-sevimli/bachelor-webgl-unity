@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: e6b59b6847c944bbcbff9891ed73131b
-timeCreated: 1475786656
-licenseType: Store
+guid: 060d5c01b5ca96341bd40efea197d359
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Statements/LabelStatement.cs
-  uploadId: 141783

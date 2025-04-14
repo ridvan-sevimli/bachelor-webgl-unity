@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: c494a9ff07b4f47f69bf840276bc16c7
-timeCreated: 1475786655
-licenseType: Store
+guid: 9e5c56c8db9b62e47b49de94ecaf9455
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Expressions/AdjustmentExpression.cs
-  uploadId: 141783
