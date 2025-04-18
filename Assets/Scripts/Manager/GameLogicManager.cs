@@ -53,6 +53,7 @@ namespace Manager
 
             // reference dumped code, so it doesnt get stripped
             Wire.Initialize();
+            
         }
 
         public void Start()
@@ -65,8 +66,9 @@ namespace Manager
             #if UNITY_EDITOR
             interpreterManager.CreateLuaMethodSignatures();
             #endif
-
-            LoadMapScene();
+            
+            InitializeScene();
+            
         }
 
         public void MoveAvatar(Move move)
@@ -103,20 +105,17 @@ namespace Manager
             Debug.Log("Szene initialisiert initialisiert.");
         }
 
-        private void LoadMapScene()
+        private void InitializeScene()
         {
-            string szenenName = "BasicMap";
-
-            SceneManager.LoadSceneAsync(szenenName, LoadSceneMode.Additive).completed += (op) =>
+            LoadLevelByIndex(1, (loadedScene) =>
             {
-                Scene loadedScene = SceneManager.GetSceneByName(szenenName);
                 GameObject[] rootObjects = loadedScene.GetRootGameObjects();
-
                 Grid gridRoot = Array.Find(rootObjects, obj => obj.GetComponent<Grid>() != null)?.GetComponent<Grid>();
 
                 if (gridRoot == null)
                 {
-                    throw new Exception("No GameObject with a Grid component found in the loaded scene.");
+                    Debug.LogError("No GameObject with a Grid component found in the loaded scene.");
+                    return;
                 }
 
                 renderAllTilemapLayers(gridRoot);
@@ -124,11 +123,11 @@ namespace Manager
                 Tilemap tilemap = gridRoot.GetComponentInChildren<Tilemap>();
                 if (tilemap == null)
                 {
-                    throw new Exception("No Tilemap found in the loaded Grid.");
+                    Debug.LogError("No Tilemap found in the loaded Grid.");
+                    return;
                 }
 
                 BoundsInt bounds = tilemap.cellBounds;
-
                 Vector3Int centerCell = new Vector3Int(
                     bounds.x + bounds.size.x / 2,
                     bounds.y + bounds.size.y / 2,
@@ -136,31 +135,20 @@ namespace Manager
                 );
                 Vector3 centerWorld = tilemap.GetCellCenterWorld(centerCell);
 
-                // Kamera auf das Zentrum der Map setzen
                 Camera.main.transform.position = new Vector3(centerWorld.x, centerWorld.y - 4, -40);
 
-                // Tilemap-Größe in Weltkoordinaten berechnen
                 Vector3 cellSize = tilemap.layoutGrid.cellSize;
                 float worldWidth = bounds.size.x * cellSize.x;
                 float worldHeight = bounds.size.y * cellSize.y;
 
-                // Seitenverhältnis Bildschirm
                 float screenAspect = (float)Screen.width / Screen.height;
-
-                // Benötigte OrthographicSize berechnen
                 float sizeBasedOnHeight = worldHeight / 2f;
                 float sizeBasedOnWidth = (worldWidth / screenAspect) / 2f;
 
-                // Die größere von beiden nehmen, damit alles reinpasst
-                float finalSize = Mathf.Max(sizeBasedOnHeight, sizeBasedOnWidth);
-
-                // Optional etwas Puffer (10 %)
-                finalSize *= 1.1f;
-
+                float finalSize = Mathf.Max(sizeBasedOnHeight, sizeBasedOnWidth) * 1.1f;
                 Camera.main.orthographicSize = finalSize;
-
-                SceneManager.SetActiveScene(loadedScene);
-            };
+                LoadLevelByIndex(1);
+            });
         }
 
         private void renderAllTilemapLayers(Grid gridRoot)
@@ -245,15 +233,15 @@ namespace Manager
             return _gameController;
         }
 
-        public void LoadLevelByIndex(int newSceneIndex)
+        private void LoadLevelByIndex(int newSceneIndex, Action<Scene> onSceneLoaded = null)
         {
-            StartCoroutine(UnloadAllExceptBaseAndLoad(newSceneIndex));
+            StartCoroutine(UnloadAllExceptBaseAndLoad(newSceneIndex, onSceneLoaded));
         }
         
-        private IEnumerator UnloadAllExceptBaseAndLoad(int newSceneIndex){    
-            string baseSceneName = "MaincScene";     
-            
-            // Step 1: Gather all scenes to unload
+        private IEnumerator UnloadAllExceptBaseAndLoad(int newSceneIndex, Action<Scene> onSceneLoaded)
+        {
+            string baseSceneName = "MaincScene";
+
             List<Scene> scenesToUnload = new();
             for (int i = 0; i < SceneManager.sceneCount; i++)
             {
@@ -262,38 +250,26 @@ namespace Manager
                 {
                     scenesToUnload.Add(scene);
                 }
-            }    
-            
-            // Step 2: Unload them all
+            }
+
             foreach (Scene scene in scenesToUnload)
             {
-                Debug.Log($"[SceneLoader] Unloading scene: {scene.name}");        
-                
-                AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(scene);        
-                
-                while (!unloadOp.isDone)            
+                AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(scene);
+                while (!unloadOp.isDone)
                     yield return null;
-            }    
-            
-            // Step 3: Load the new scene
-            AsyncOperation loadOp = SceneManager.LoadSceneAsync(newSceneIndex, LoadSceneMode.Additive);    
-            
-            while (!loadOp.isDone)        
-                yield return null;    
-            
+            }
+
+            AsyncOperation loadOp = SceneManager.LoadSceneAsync(newSceneIndex, LoadSceneMode.Additive);
+            while (!loadOp.isDone)
+                yield return null;
+
             Scene newScene = SceneManager.GetSceneByBuildIndex(newSceneIndex);
-            
+
             if (newScene.IsValid())
             {
-                SceneManager.SetActiveScene(newScene);        
+                SceneManager.SetActiveScene(newScene);
                 Debug.Log($"[SceneLoader] Loaded and set active scene: {newScene.name}");
-            }    
-            
-            // Step 4: Confirm loaded scenes
-            Debug.Log("[SceneLoader] Currently loaded scenes:");
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-            {
-                Debug.Log($"Scene: {SceneManager.GetSceneAt(i).name}");
+                onSceneLoaded?.Invoke(newScene);  // <--- Here!
             }
         }
         
@@ -303,13 +279,21 @@ namespace Manager
                    systemLayer != null &&
                    avatar != null;
         }
-
+        
+        //TODO: Chnage to another class CommandManager all commands from the UI
+        public void SwitchLevelByIndex(int newSceneIndex)
+        {
+            LoadLevelByIndex(newSceneIndex, null);
+        }
+        
+        //TODO: Chnage to another class CommandManager all commands from the UI
         public void onReset()
         {
             if (!isReady()) throw new NullReferenceException("Not ready.");
             // moveAvatar(startCell);
         }
 
+        //TODO: Chnage to another class CommandManager all commands from the UI
         public void onRun(string code)
         {
             if (!isReady()) return;
