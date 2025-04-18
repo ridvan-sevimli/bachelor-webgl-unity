@@ -1,29 +1,32 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class BookUIController : MonoBehaviour
+namespace UI
 {
-    private Label contentLabel;
-
-    void OnEnable()
+    public class BookUIController : MonoBehaviour
     {
-        var root = GetComponent<UIDocument>().rootVisualElement;
+        private Label contentLabel;
 
-        // Referenzen holen
-        contentLabel = root.Q<Label>("ContentLabel");
+        void OnEnable()
+        {
+            var root = GetComponent<UIDocument>().rootVisualElement;
 
-        root.Q<Button>("Chapter1Button").clicked += () =>
-            ShowContent("Willkommen zu Kapitel 1\nHier beginnt deine Reise...");
+            // Referenzen holen
+            contentLabel = root.Q<Label>("ContentLabel");
 
-        root.Q<Button>("Chapter2Button").clicked += () =>
-            ShowContent("Kapitel 2\nDu findest ein altes Geheimnis...");
+            root.Q<Button>("Chapter1Button").clicked += () =>
+                ShowContent("Willkommen zu Kapitel 1\nHier beginnt deine Reise...");
 
-        root.Q<Button>("Chapter3Button").clicked += () =>
-            ShowContent("Kapitel 3\nDer letzte Kampf steht bevor.");
-    }
+            root.Q<Button>("Chapter2Button").clicked += () =>
+                ShowContent("Kapitel 2\nDu findest ein altes Geheimnis...");
 
-    void ShowContent(string text)
-    {
-        contentLabel.text = text;
+            root.Q<Button>("Chapter3Button").clicked += () =>
+                ShowContent("Kapitel 3\nDer letzte Kampf steht bevor.");
+        }
+
+        void ShowContent(string text)
+        {
+            contentLabel.text = text;
+        }
     }
 }

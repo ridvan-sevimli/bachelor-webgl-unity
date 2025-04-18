@@ -1,12 +1,10 @@
 using Controller;
+using UnityEngine;
+using Manager;
+using MoonSharp.Interpreter;
 
 namespace Player
 {
-    // RobotRobot.cs
-    using UnityEngine;
-    using MoonSharp.Interpreter;
-
-
     [MoonSharpUserData]
     public class Robot : ScriptableObject
     {

@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using System.Collections;
 using System.Collections.Generic;
 using ObjectConnector;
 using Avatar = ObjectConnector.Avatar;
@@ -160,35 +159,6 @@ namespace Controller
             {
                 avatarScript.RenderFace(face);
             }
-        }
-
-        private void SetAvatarRotation(float zDegrees)
-        {
-            targetRotation = Quaternion.Euler(0, 0, zDegrees);
-            StopAllCoroutines();
-            StartCoroutine(SmoothRotate());
-        }
-
-        private void RotateAvatar(float deltaDegrees)
-        {
-            targetRotation = Quaternion.Euler(0, 0, avatar.rotation.eulerAngles.z + deltaDegrees);
-            StopAllCoroutines();
-            StartCoroutine(SmoothRotate());
-        }
-
-        private IEnumerator SmoothRotate()
-        {
-            while (Quaternion.Angle(avatar.rotation, targetRotation) > 0.01f)
-            {
-                avatar.rotation = Quaternion.RotateTowards(
-                    avatar.rotation,
-                    targetRotation,
-                    rotationSpeed * Time.deltaTime
-                );
-                yield return null;
-            }
-
-            avatar.rotation = targetRotation;
         }
     }
 }

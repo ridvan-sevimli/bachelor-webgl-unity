@@ -1,7 +1,9 @@
+using UnityEngine;
+using Manager;
 
 namespace ObjectConnector
 {
-    using UnityEngine;
+  
     public class Avatar : MonoBehaviour
     {
         [SerializeField] private Sprite frontSprite;

@@ -8,18 +8,18 @@ namespace ObjectConnector
         Left,
     }
 
-        public static class FaceExtensions
+    public static class FaceExtensions
+    {
+        public static string ToStringValue(this Face face)
         {
-            public static string ToStringValue(this Face face)
+            return face switch
             {
-                return face switch
-                {
-                    Face.Front => "front",
-                    Face.Back => "back",
-                    Face.Right => "right",
-                    Face.Left => "left",
-                    _ => "unknown"
-                };
-            }
+                Face.Front => "front",
+                Face.Back => "back",
+                Face.Right => "right",
+                Face.Left => "left",
+                _ => "unknown"
+            };
         }
+    }
 }
