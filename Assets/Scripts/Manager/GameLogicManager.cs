@@ -4,7 +4,8 @@ using UnityEngine.SceneManagement;
 using MoonSharp.Interpreter;
 using System;
 using System.Collections.Generic;
-using UI;
+using Player;
+using LuaHardwire;
 #if UNITY_EDITOR
 using MoonSharp.Interpreter.Serialization; // needed for DUMP
 #endif
@@ -47,7 +48,7 @@ public class GameLogicManager : MonoBehaviour
         }
         
         // reference dumped code, so it doesnt get stripped
-        MyNamespace.MyClass.Initialize();
+        Wire.Initialize();
     }
 
     public void Start()
@@ -56,22 +57,28 @@ public class GameLogicManager : MonoBehaviour
         scriptEngine = new Script();
         //This here is the function we need to set the type to be able to instantiate. I know, it's global, but it lets us use
         //the methods and UnityEngine functions with ease from Lua.
-        scriptEngine.Globals.Set("LuaAPI", UserData.Create(ScriptableObject.CreateInstance(typeof(LuaAPI))));
+        scriptEngine.Globals.Set("Robot", UserData.Create(ScriptableObject.CreateInstance(typeof(Robot))));
 
         // make hardwire dump (otherwise stuff get stripped on build)
         // then call moonsharp to generate c# class https://www.moonsharp.org/hardwire.html
-#if UNITY_EDITOR
 
-        Table dump = UserData.GetDescriptionOfRegisteredTypes(true);
-        var outpath = Application.dataPath + "/Scripts/Dump/testdump.lua";
-        print(outpath);
-        System.IO.File.WriteAllText(outpath, dump.Serialize());
-#endif
+
+        #if UNITY_EDITOR
+        CreateLuaMethodSignatures();
+        #endif
 
         LoadMapScene();
     }
-    
-    public void MoveAvatarFromJS(string direction)
+#if UNITY_EDITOR
+    private void CreateLuaMethodSignatures()
+    {
+        Table dump = UserData.GetDescriptionOfRegisteredTypes(true);
+        var outpath = Application.dataPath + "/Scripts/Hardwire/LuaMethodSignatures.lua";
+        print(outpath);
+        System.IO.File.WriteAllText(outpath, dump.Serialize());
+    }
+#endif
+    public void MoveAvatar(string direction)
     {
         if (!isReady())
         {

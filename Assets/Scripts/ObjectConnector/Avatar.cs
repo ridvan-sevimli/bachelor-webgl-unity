@@ -1,7 +1,5 @@
 using UnityEngine;
 
-using UnityEngine;
-
 public class Avatar : MonoBehaviour
 {
     [SerializeField] private Sprite frontSprite;

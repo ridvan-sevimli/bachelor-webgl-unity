@@ -3,7 +3,7 @@
         <type fullname="MoonSharp.*" preserve="all" />
     </assembly>
     <assembly fullname="Assembly-CSharp">
-        <type fullname="UI.LuaAPI" preserve="all" />
+        <type fullname="Player.Robot" preserve="all" />
         <type fullname="MyNamespace.MyClass" preserve="all" />
     </assembly>
 </linker>
