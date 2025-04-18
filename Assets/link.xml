@@ -4,6 +4,6 @@
     </assembly>
     <assembly fullname="Assembly-CSharp">
         <type fullname="Player.Robot" preserve="all" />
-        <type fullname="MyNamespace.MyClass" preserve="all" />
+        <type fullname="LuaHardwire.Wire" preserve="all" />
     </assembly>
 </linker>

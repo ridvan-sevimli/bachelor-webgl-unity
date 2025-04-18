@@ -4,11 +4,8 @@ using UnityEngine.SceneManagement;
 using MoonSharp.Interpreter;
 using System;
 using System.Collections.Generic;
-using Player;
 using LuaHardwire;
-#if UNITY_EDITOR
-using MoonSharp.Interpreter.Serialization; // needed for DUMP
-#endif
+
 
 [DefaultExecutionOrder(-2)]
 public class GameLogicManager : MonoBehaviour
@@ -34,7 +31,8 @@ public class GameLogicManager : MonoBehaviour
     public HashSet<Vector3Int> blockedCells = new();
     private GameController gameController => _gameController != null ? _gameController : FindOrCreateGameController();
     private GameController _gameController;
-    Script scriptEngine;
+    private InterpreterManager interpreterManager = new InterpreterManager();
+
     
     void Awake()
     {
@@ -53,31 +51,14 @@ public class GameLogicManager : MonoBehaviour
 
     public void Start()
     {
-        UserData.RegisterAssembly();
-        scriptEngine = new Script();
-        //This here is the function we need to set the type to be able to instantiate. I know, it's global, but it lets us use
-        //the methods and UnityEngine functions with ease from Lua.
-        scriptEngine.Globals.Set("Robot", UserData.Create(ScriptableObject.CreateInstance(typeof(Robot))));
-
-        // make hardwire dump (otherwise stuff get stripped on build)
-        // then call moonsharp to generate c# class https://www.moonsharp.org/hardwire.html
-
-
+        interpreterManager.RegisterInterpreter("lua");
         #if UNITY_EDITOR
-        CreateLuaMethodSignatures();
+        interpreterManager.CreateLuaMethodSignatures();
         #endif
-
+        
         LoadMapScene();
     }
-#if UNITY_EDITOR
-    private void CreateLuaMethodSignatures()
-    {
-        Table dump = UserData.GetDescriptionOfRegisteredTypes(true);
-        var outpath = Application.dataPath + "/Scripts/Hardwire/LuaMethodSignatures.lua";
-        print(outpath);
-        System.IO.File.WriteAllText(outpath, dump.Serialize());
-    }
-#endif
+    
     public void MoveAvatar(string direction)
     {
         if (!isReady())
@@ -280,7 +261,7 @@ public class GameLogicManager : MonoBehaviour
 
         try
         {
-            scriptEngine.DoString(code);
+            interpreterManager.ExecuteCode(code);
         }
         catch (ScriptRuntimeException ex)
         {
