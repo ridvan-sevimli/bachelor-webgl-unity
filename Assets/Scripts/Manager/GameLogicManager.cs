@@ -3,6 +3,7 @@ using UnityEngine.Tilemaps;
 using UnityEngine.SceneManagement;
 using MoonSharp.Interpreter;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using LuaHardwire;
 using Controller;
@@ -57,9 +58,13 @@ namespace Manager
         public void Start()
         {
             interpreterManager.RegisterInterpreter("lua");
-#if UNITY_EDITOR
+            #if !UNITY_EDITOR && UNITY_WEBGL    
+            WebGLInput.captureAllKeyboardInput = false;
+            #endif
+            
+            #if UNITY_EDITOR
             interpreterManager.CreateLuaMethodSignatures();
-#endif
+            #endif
 
             LoadMapScene();
         }
@@ -240,13 +245,58 @@ namespace Manager
             return _gameController;
         }
 
-        private void moveAvatar(Vector3Int cellPosition)
+        public void LoadLevelByIndex(int newSceneIndex)
         {
-            if (!isReady()) throw new NullReferenceException("Not ready.");
-
-            avatar.position = tilemap.GetCellCenterWorld(cellPosition);
+            StartCoroutine(UnloadAllExceptBaseAndLoad(newSceneIndex));
         }
-
+        
+        private IEnumerator UnloadAllExceptBaseAndLoad(int newSceneIndex){    
+            string baseSceneName = "MaincScene";     
+            
+            // Step 1: Gather all scenes to unload
+            List<Scene> scenesToUnload = new();
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                Scene scene = SceneManager.GetSceneAt(i);
+                if (scene.name != baseSceneName && scene.isLoaded)
+                {
+                    scenesToUnload.Add(scene);
+                }
+            }    
+            
+            // Step 2: Unload them all
+            foreach (Scene scene in scenesToUnload)
+            {
+                Debug.Log($"[SceneLoader] Unloading scene: {scene.name}");        
+                
+                AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(scene);        
+                
+                while (!unloadOp.isDone)            
+                    yield return null;
+            }    
+            
+            // Step 3: Load the new scene
+            AsyncOperation loadOp = SceneManager.LoadSceneAsync(newSceneIndex, LoadSceneMode.Additive);    
+            
+            while (!loadOp.isDone)        
+                yield return null;    
+            
+            Scene newScene = SceneManager.GetSceneByBuildIndex(newSceneIndex);
+            
+            if (newScene.IsValid())
+            {
+                SceneManager.SetActiveScene(newScene);        
+                Debug.Log($"[SceneLoader] Loaded and set active scene: {newScene.name}");
+            }    
+            
+            // Step 4: Confirm loaded scenes
+            Debug.Log("[SceneLoader] Currently loaded scenes:");
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                Debug.Log($"Scene: {SceneManager.GetSceneAt(i).name}");
+            }
+        }
+        
         private bool isReady()
         {
             return tilemap != null &&
