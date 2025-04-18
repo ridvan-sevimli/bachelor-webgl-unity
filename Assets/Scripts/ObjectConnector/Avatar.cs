@@ -1,30 +1,33 @@
-using UnityEngine;
 
-public class Avatar : MonoBehaviour
+namespace ObjectConnector
 {
-    [SerializeField] private Sprite frontSprite;
-    [SerializeField] private Sprite backSprite;
-    [SerializeField] private Sprite leftSprite;
-    [SerializeField] private Sprite rightSprite;
-
-    private SpriteRenderer spriteRenderer;
-
-    void Awake()
+    using UnityEngine;
+    public class Avatar : MonoBehaviour
     {
-        GameLogicManager.Instance.registerAvatar(this.gameObject);
-        spriteRenderer = GetComponent<SpriteRenderer>();
-    }
+        [SerializeField] private Sprite frontSprite;
+        [SerializeField] private Sprite backSprite;
+        [SerializeField] private Sprite leftSprite;
+        [SerializeField] private Sprite rightSprite;
 
-    public void Face(string direction)
-    {
-        if (spriteRenderer == null) return;
+        private SpriteRenderer spriteRenderer;
 
-        switch (direction)
+        void Awake()
         {
-            case "front": spriteRenderer.sprite = frontSprite; break;
-            case "back": spriteRenderer.sprite = backSprite; break;
-            case "left": spriteRenderer.sprite = leftSprite; break;
-            case "right": spriteRenderer.sprite = rightSprite; break;
+            GameLogicManager.Instance.registerAvatar(this.gameObject);
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+
+        public void RenderFace(Face face)
+        {
+            if (spriteRenderer == null) return;
+
+            switch (face)
+            {
+                case Face.Front: spriteRenderer.sprite = frontSprite; break;
+                case Face.Back: spriteRenderer.sprite = backSprite; break;
+                case Face.Left: spriteRenderer.sprite = leftSprite; break;
+                case Face.Right: spriteRenderer.sprite = rightSprite; break;
+            }
         }
     }
 }

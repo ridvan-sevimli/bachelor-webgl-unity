@@ -1,19 +1,22 @@
+using Controller;
+
 namespace Player
 {
-// RobotRobot.cs
+    // RobotRobot.cs
     using UnityEngine;
     using MoonSharp.Interpreter;
+
 
     [MoonSharpUserData]
     public class Robot : ScriptableObject
     {
-        public void hoch() => GameLogicManager.Instance.MoveAvatar("up");
-        public void runter() => GameLogicManager.Instance.MoveAvatar("down");
-        public void links() => GameLogicManager.Instance.MoveAvatar("left");
-        public void rechts() => GameLogicManager.Instance.MoveAvatar("right");
-        public void rechtsDrehen() => GameLogicManager.Instance.MoveAvatar("rotate_right");
-        public void linksDrehen() => GameLogicManager.Instance.MoveAvatar("rotate_left");
-        public void nachVorneBewegen() => GameLogicManager.Instance.MoveAvatar("forward");
-        public void nachHintenBewegen() => GameLogicManager.Instance.MoveAvatar("backward");
+        public void hoch() => GameLogicManager.Instance.MoveAvatar(Move.Up);
+        public void runter() => GameLogicManager.Instance.MoveAvatar(Move.Down);
+        public void links() => GameLogicManager.Instance.MoveAvatar(Move.Left);
+        public void rechts() => GameLogicManager.Instance.MoveAvatar(Move.Right);
+        public void rechtsDrehen() => GameLogicManager.Instance.MoveAvatar(Move.RotateRight);
+        public void linksDrehen() => GameLogicManager.Instance.MoveAvatar(Move.RotateLeft);
+        public void nachVorneBewegen() => GameLogicManager.Instance.MoveAvatar(Move.Forward);
+        public void nachHintenBewegen() => GameLogicManager.Instance.MoveAvatar(Move.Backward);
     }
 }

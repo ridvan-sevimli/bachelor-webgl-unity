@@ -5,6 +5,7 @@ using MoonSharp.Interpreter;
 using System;
 using System.Collections.Generic;
 using LuaHardwire;
+using Controller;
 
 
 [DefaultExecutionOrder(-2)]
@@ -59,7 +60,7 @@ public class GameLogicManager : MonoBehaviour
         LoadMapScene();
     }
     
-    public void MoveAvatar(string direction)
+    public void MoveAvatar(Move move)
     {
         if (!isReady())
         {
@@ -67,7 +68,7 @@ public class GameLogicManager : MonoBehaviour
             return;
         }
 
-        gameController?.MoveAvatar(direction);
+        gameController?.MoveAvatar(move);
     }
     
     void Update()

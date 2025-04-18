@@ -1,11 +1,13 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
-using System.Collections.Generic;
 
-public class SystemLayer : MonoBehaviour
+namespace ObjectConnector
 {
-    void Awake()
+
+    public class SystemLayer : MonoBehaviour
     {
-        GameLogicManager.Instance.registerSystemLayer(this.gameObject);
+        void Awake()
+        {
+            GameLogicManager.Instance.registerSystemLayer(this.gameObject);
+        }
     }
 }

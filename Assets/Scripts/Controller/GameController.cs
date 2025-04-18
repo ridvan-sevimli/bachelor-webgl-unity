@@ -2,188 +2,193 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections;
 using System.Collections.Generic;
+using ObjectConnector;
+using Avatar = ObjectConnector.Avatar;
 
-public class GameController : MonoBehaviour
+namespace Controller
 {
-    private Transform avatar;
-    private Tilemap tilemap;
-    private HashSet<Vector3Int> blockedCells;
 
-    private Quaternion targetRotation;
-    [SerializeField] private float rotationSpeed = 180f;
-
-    private Vector3Int avatarCell;
-
-    private enum Facing { Up, Right, Down, Left }
-    private Facing currentFacing = Facing.Down; // Default facing
-
-    public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
+    public class GameController : MonoBehaviour
     {
-        this.avatar = avatar;
-        this.tilemap = tilemap;
-        this.blockedCells = blockedCells;
-        this.avatarCell = tilemap.WorldToCell(avatar.position);
-    }
+        private Transform avatar;
+        private Tilemap tilemap;
+        private HashSet<Vector3Int> blockedCells;
 
-    public void MoveAvatar(string direction)
-    {
-        if (avatar == null || tilemap == null)
+        private Quaternion targetRotation;
+        [SerializeField] private float rotationSpeed = 180f;
+
+        private Vector3Int avatarCell;
+        
+        private Face currentFacing = Face.Front; // Default facing
+
+        public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
         {
-            Debug.LogWarning("GameController not initialized yet.");
-            return;
+            this.avatar = avatar;
+            this.tilemap = tilemap;
+            this.blockedCells = blockedCells;
+            this.avatarCell = tilemap.WorldToCell(avatar.position);
         }
 
-        Vector3Int directionVector = Vector3Int.zero;
-
-        switch (direction.ToLower())
+        public void MoveAvatar(Move move)
         {
-            case "up":
-                directionVector = Vector3Int.up;
-                currentFacing = Facing.Up;
-                SetAvatarFacing("back");
-                break;
-
-            case "down":
-                directionVector = Vector3Int.down;
-                currentFacing = Facing.Down;
-                SetAvatarFacing("front");
-                break;
-
-            case "left":
-                directionVector = Vector3Int.left;
-                currentFacing = Facing.Left;
-                SetAvatarFacing("left");
-                break;
-
-            case "right":
-                directionVector = Vector3Int.right;
-                currentFacing = Facing.Right;
-                SetAvatarFacing("right");
-                break;
-
-            case "rotate_right":
-                RotateFacing(false);
+            if (avatar == null || tilemap == null)
+            {
+                Debug.LogWarning("GameController not initialized yet.");
                 return;
+            }
 
-            case "rotate_left":
-                RotateFacing(true);
+            Vector3Int directionVector = Vector3Int.zero;
+
+            switch (move)
+            {
+                case Move.Up:
+                    directionVector = Vector3Int.up;
+                    currentFacing = Face.Back;
+                    SetAvatarFacing(Face.Back);
+                    break;
+
+                case Move.Down:
+                    directionVector = Vector3Int.down;
+                    currentFacing = Face.Front;
+                    SetAvatarFacing(Face.Front);
+                    break;
+
+                case Move.Left:
+                    directionVector = Vector3Int.left;
+                    currentFacing = Face.Left;
+                    SetAvatarFacing(Face.Left);
+                    break;
+
+                case Move.Right:
+                    directionVector = Vector3Int.right;
+                    currentFacing = Face.Right;
+                    SetAvatarFacing(Face.Right);
+                    break;
+
+                case Move.RotateRight:
+                    RotateFacing(false);
+                    return;
+
+                case Move.RotateLeft:
+                    RotateFacing(true);
+                    return;
+
+                case Move.Forward:
+                    MoveRelative(true);
+                    return;
+
+                case Move.Backward:
+                    MoveRelative(false);
+                    return;
+
+                default:
+                    Debug.LogWarning($"Unknown direction command: '{move.ToStringValue()}'");
+                    return;
+            }
+
+            Vector3Int targetCell = avatarCell + directionVector;
+
+            if (blockedCells != null && blockedCells.Contains(targetCell))
+            {
+                Debug.Log($"Movement blocked at: {targetCell}");
                 return;
+            }
 
-            case "forward":
-                MoveRelative(true);
+            avatarCell = targetCell;
+            avatar.position = tilemap.GetCellCenterWorld(targetCell);
+        }
+
+        private void MoveRelative(bool forward)
+        {
+            Vector3Int moveVector = GetMoveVector(forward ? currentFacing : Opposite(currentFacing));
+            Vector3Int targetCell = avatarCell + moveVector;
+
+            if (blockedCells != null && blockedCells.Contains(targetCell))
+            {
+                Debug.Log($"Movement blocked at: {targetCell}");
                 return;
+            }
 
-            case "backward":
-                MoveRelative(false);
-                return;
-
-            default:
-                Debug.LogWarning($"Unknown direction command: '{direction}'");
-                return;
+            avatarCell = targetCell;
+            avatar.position = tilemap.GetCellCenterWorld(targetCell);
         }
 
-        Vector3Int targetCell = avatarCell + directionVector;
-
-        if (blockedCells != null && blockedCells.Contains(targetCell))
+        private Vector3Int GetMoveVector(Face facing)
         {
-            Debug.Log($"Movement blocked at: {targetCell}");
-            return;
+            return facing switch
+            {
+                Face.Back => Vector3Int.up,
+                Face.Right => Vector3Int.right,
+                Face.Front => Vector3Int.down,
+                Face.Left => Vector3Int.left,
+                _ => Vector3Int.zero
+            };
         }
 
-        avatarCell = targetCell;
-        avatar.position = tilemap.GetCellCenterWorld(targetCell);
-    }
-
-    private void MoveRelative(bool forward)
-    {
-        Vector3Int moveVector = GetMoveVector(forward ? currentFacing : Opposite(currentFacing));
-        Vector3Int targetCell = avatarCell + moveVector;
-
-        if (blockedCells != null && blockedCells.Contains(targetCell))
+        private Face Opposite(Face facing)
         {
-            Debug.Log($"Movement blocked at: {targetCell}");
-            return;
+            return (Face)(((int)facing + 2) % 4);
         }
 
-        avatarCell = targetCell;
-        avatar.position = tilemap.GetCellCenterWorld(targetCell);
-    }
-
-    private Vector3Int GetMoveVector(Facing facing)
-    {
-        return facing switch
+        private void RotateFacing(bool clockwise)
         {
-            Facing.Up => Vector3Int.up,
-            Facing.Right => Vector3Int.right,
-            Facing.Down => Vector3Int.down,
-            Facing.Left => Vector3Int.left,
-            _ => Vector3Int.zero
-        };
-    }
+            currentFacing = clockwise
+                ? (Face)(((int)currentFacing + 1) % 4)
+                : (Face)(((int)currentFacing + 3) % 4);
 
-    private Facing Opposite(Facing facing)
-    {
-        return (Facing)(((int)facing + 2) % 4);
-    }
-
-    private void RotateFacing(bool clockwise)
-    {
-        currentFacing = clockwise
-            ? (Facing)(((int)currentFacing + 1) % 4)
-            : (Facing)(((int)currentFacing + 3) % 4);
-
-        switch (currentFacing)
-        {
-            case Facing.Up:
-                SetAvatarFacing("back");
-                break;
-            case Facing.Right:
-                SetAvatarFacing("right");
-                break;
-            case Facing.Down:
-                SetAvatarFacing("front");
-                break;
-            case Facing.Left:
-                SetAvatarFacing("left");
-                break;
-        }
-    }
-
-    private void SetAvatarFacing(string direction)
-    {
-        Avatar avatarScript = avatar.GetComponent<Avatar>();
-        if (avatarScript != null)
-        {
-            avatarScript.Face(direction);
-        }
-    }
-
-    private void SetAvatarRotation(float zDegrees)
-    {
-        targetRotation = Quaternion.Euler(0, 0, zDegrees);
-        StopAllCoroutines();
-        StartCoroutine(SmoothRotate());
-    }
-
-    private void RotateAvatar(float deltaDegrees)
-    {
-        targetRotation = Quaternion.Euler(0, 0, avatar.rotation.eulerAngles.z + deltaDegrees);
-        StopAllCoroutines();
-        StartCoroutine(SmoothRotate());
-    }
-
-    private IEnumerator SmoothRotate()
-    {
-        while (Quaternion.Angle(avatar.rotation, targetRotation) > 0.01f)
-        {
-            avatar.rotation = Quaternion.RotateTowards(
-                avatar.rotation,
-                targetRotation,
-                rotationSpeed * Time.deltaTime
-            );
-            yield return null;
+            switch (currentFacing)
+            {
+                case Face.Back:
+                    SetAvatarFacing(Face.Back);
+                    break;
+                case Face.Right:
+                    SetAvatarFacing(Face.Right);
+                    break;
+                case Face.Front:
+                    SetAvatarFacing(Face.Front);
+                    break;
+                case Face.Left:
+                    SetAvatarFacing(Face.Left);
+                    break;
+            }
         }
 
-        avatar.rotation = targetRotation;
+        private void SetAvatarFacing(Face face)
+        {
+            Avatar avatarScript = avatar.GetComponent<Avatar>();
+            if (avatarScript != null)
+            {
+                avatarScript.RenderFace(face);
+            }
+        }
+
+        private void SetAvatarRotation(float zDegrees)
+        {
+            targetRotation = Quaternion.Euler(0, 0, zDegrees);
+            StopAllCoroutines();
+            StartCoroutine(SmoothRotate());
+        }
+
+        private void RotateAvatar(float deltaDegrees)
+        {
+            targetRotation = Quaternion.Euler(0, 0, avatar.rotation.eulerAngles.z + deltaDegrees);
+            StopAllCoroutines();
+            StartCoroutine(SmoothRotate());
+        }
+
+        private IEnumerator SmoothRotate()
+        {
+            while (Quaternion.Angle(avatar.rotation, targetRotation) > 0.01f)
+            {
+                avatar.rotation = Quaternion.RotateTowards(
+                    avatar.rotation,
+                    targetRotation,
+                    rotationSpeed * Time.deltaTime
+                );
+                yield return null;
+            }
+
+            avatar.rotation = targetRotation;
+        }
     }
 }
