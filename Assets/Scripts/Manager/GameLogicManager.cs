@@ -215,13 +215,7 @@ namespace Manager
         {
             if (_gameController != null) return _gameController;
 
-            _gameController = FindFirstObjectByType<GameController>();
-
-            if (_gameController == null)
-            {
-                GameObject controllerObj = new GameObject("GameController");
-                _gameController = controllerObj.AddComponent<GameController>();
-            }
+            _gameController = ComponentFactory.FindOrCreateComponent<GameController>("GameController");
 
             if (isReady())
             {
@@ -230,22 +224,14 @@ namespace Manager
 
             return _gameController;
         }
-        
         private MovementQueueManager FindOrCreateMovementQueue()
         {
             if (_movementQueue != null) return _movementQueue;
 
-            _movementQueue = FindFirstObjectByType<MovementQueueManager>();
-
-            if (_movementQueue == null)
-            {
-                GameObject queueObj = new GameObject("MovementQueueManager");
-                _movementQueue = queueObj.AddComponent<MovementQueueManager>();
-            }
-
+            _movementQueue = ComponentFactory.FindOrCreateComponent<MovementQueueManager>("MovementQueueManager");
             return _movementQueue;
         }
-
+        
         private void LoadLevelByIndex(int newSceneIndex, Action<Scene> onSceneLoaded = null)
         {
             StartCoroutine(UnloadAllExceptBaseAndLoad(newSceneIndex, onSceneLoaded));
