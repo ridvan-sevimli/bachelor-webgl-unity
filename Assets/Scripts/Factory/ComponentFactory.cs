@@ -26,13 +26,34 @@ namespace Factory
             field = obj.AddComponent<T>();
 
             // Special setup
-            if (typeof(T) == typeof(GameController) && context != null && context.IsReady())
+            // Centralized init logic
+            if (componentType.HasValue)
             {
-                var controller = field as GameController;
-                controller.Initialize(context.Avatar, context.Tilemap, context.BlockedCells);
+                HandleSpecialInitialization(field, componentType.Value, context);
             }
 
             return field;
+        }
+        
+        private static void HandleSpecialInitialization<T>(T component, ComponentType componentType, GameLogicManager context) where T : Component
+        {
+            if (context == null || !context.IsReady())
+                return;
+
+            switch (componentType)
+            {
+                case ComponentType.GameController:
+                    (component as GameController)?.Initialize(context.Avatar, context.Tilemap, context.BlockedCells);
+                    break;
+
+                case ComponentType.MovementQueueManager:
+                    // Add MovementQueueManager init if needed in future
+                    break;
+
+                // Add more cases here as needed
+                default:
+                    break;
+            }
         }
     }
 }
