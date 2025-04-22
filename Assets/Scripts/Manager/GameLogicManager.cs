@@ -20,7 +20,6 @@ namespace Manager
         public Sprite endSprite;
 
         [Header("Debug Mode")] public bool showSystemLayer = false;
-        //public SceneAsset currentScene;
 
         public static GameLogicManager Instance { get; private set; }
 
@@ -33,12 +32,13 @@ namespace Manager
         private Vector3Int endCell = initialVector;
         public HashSet<Vector3Int> blockedCells = new();
 
-        private GameController gameController =>
-            _gameController != null ? _gameController : FindOrCreateGameController();
-
         private GameController _gameController;
+        public GameController gameController => _gameController != null ? _gameController : FindOrCreateGameController();
+
         private InterpreterManager interpreterManager = new InterpreterManager();
 
+        private MovementQueueManager _movementQueue;
+        public MovementQueueManager MovementQueue => _movementQueue != null ? _movementQueue : FindOrCreateMovementQueue();
 
         void Awake()
         {
@@ -53,22 +53,20 @@ namespace Manager
 
             // reference dumped code, so it doesnt get stripped
             Wire.Initialize();
-            
         }
 
         public void Start()
         {
             interpreterManager.RegisterInterpreter("lua");
-            #if !UNITY_EDITOR && UNITY_WEBGL    
+        #if !UNITY_EDITOR && UNITY_WEBGL    
             WebGLInput.captureAllKeyboardInput = false;
-            #endif
-            
-            #if UNITY_EDITOR
+        #endif
+
+        #if UNITY_EDITOR
             interpreterManager.CreateLuaMethodSignatures();
-            #endif
-            
+        #endif
+
             InitializeScene();
-            
         }
 
         public void MoveAvatar(Move move)
@@ -232,12 +230,27 @@ namespace Manager
 
             return _gameController;
         }
+        
+        private MovementQueueManager FindOrCreateMovementQueue()
+        {
+            if (_movementQueue != null) return _movementQueue;
+
+            _movementQueue = FindFirstObjectByType<MovementQueueManager>();
+
+            if (_movementQueue == null)
+            {
+                GameObject queueObj = new GameObject("MovementQueueManager");
+                _movementQueue = queueObj.AddComponent<MovementQueueManager>();
+            }
+
+            return _movementQueue;
+        }
 
         private void LoadLevelByIndex(int newSceneIndex, Action<Scene> onSceneLoaded = null)
         {
             StartCoroutine(UnloadAllExceptBaseAndLoad(newSceneIndex, onSceneLoaded));
         }
-        
+
         private IEnumerator UnloadAllExceptBaseAndLoad(int newSceneIndex, Action<Scene> onSceneLoaded)
         {
             string baseSceneName = "MaincScene";
@@ -269,31 +282,27 @@ namespace Manager
             {
                 SceneManager.SetActiveScene(newScene);
                 Debug.Log($"[SceneLoader] Loaded and set active scene: {newScene.name}");
-                onSceneLoaded?.Invoke(newScene);  // <--- Here!
+                onSceneLoaded?.Invoke(newScene);
             }
         }
-        
+
         private bool isReady()
         {
             return tilemap != null &&
                    systemLayer != null &&
                    avatar != null;
         }
-        
-        //TODO: Chnage to another class CommandManager all commands from the UI
+
         public void SwitchLevelByIndex(int newSceneIndex)
         {
             LoadLevelByIndex(newSceneIndex, null);
         }
-        
-        //TODO: Chnage to another class CommandManager all commands from the UI
+
         public void onReset()
         {
             if (!isReady()) throw new NullReferenceException("Not ready.");
-            // moveAvatar(startCell);
         }
 
-        //TODO: Chnage to another class CommandManager all commands from the UI
         public void onRun(string code)
         {
             if (!isReady()) return;
