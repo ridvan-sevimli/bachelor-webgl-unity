@@ -26,6 +26,8 @@ namespace Manager
         private Tilemap _tilemap;
         private GameObject _systemLayer;
         private Transform _avatar;
+        public Tilemap Tilemap => _tilemap;
+        public Transform Avatar => _avatar;
 
         private static readonly Vector3Int InitialVector = new(0, 0, 0);
         private Vector3Int _startCell = InitialVector;
@@ -33,16 +35,10 @@ namespace Manager
         public HashSet<Vector3Int> BlockedCells = new();
 
         private GameController _gameController;
-        public GameController GameController => _gameController ??= ComponentFactory.FindOrCreateGameController(
-            _gameController,
-            IsReady,
-            () => _avatar,
-            () => _tilemap,
-            () => BlockedCells
-        );
+        public GameController GameController => ComponentFactory.Ensure(ref _gameController, "GameController", this);
 
         private MovementQueueManager _movementQueue;
-        public MovementQueueManager MovementQueue => _movementQueue ??= ComponentFactory.FindOrCreateMovementQueue(_movementQueue);
+        public MovementQueueManager MovementQueue => ComponentFactory.Ensure(ref _movementQueue, "MovementQueueManager", this);
 
         private readonly InterpreterManager _interpreterManager = new(); // no need for lazy here
 
@@ -257,7 +253,7 @@ namespace Manager
             }
         }
 
-        private bool IsReady()
+        public bool IsReady()
         {
             return _tilemap != null &&
                    _systemLayer != null &&

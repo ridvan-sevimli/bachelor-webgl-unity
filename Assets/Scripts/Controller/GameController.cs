@@ -14,7 +14,6 @@ namespace Controller
         private HashSet<Vector3Int> blockedCells;
 
         private Quaternion targetRotation;
-        [SerializeField] private float rotationSpeed = 180f;
 
         private Vector3Int avatarCell;
         

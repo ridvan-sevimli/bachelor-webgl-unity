@@ -1,40 +1,43 @@
-using System.Collections.Generic;
-using Controller;
 using UnityEngine;
-using UnityEngine.Tilemaps;
+using System;
+
+using Controller;
+using Object = UnityEngine.Object;
 
 namespace Manager
 {
     public static class ComponentFactory
     {
-        public static T FindOrCreateComponent<T>(string gameObjectName) where T : Component
+        public static T Ensure<T>(ref T field, string objectName = null, GameLogicManager context = null) where T : Component
         {
-            T existing = Object.FindFirstObjectByType<T>();
-            if (existing != null)
-                return existing;
+            if (!Application.isPlaying)
+                return field;
 
-            GameObject obj = new GameObject(gameObjectName);
-            return obj.AddComponent<T>();
-        }
+            if (field != null)
+                return field;
 
-        public static GameController FindOrCreateGameController(GameController existing, System.Func<bool> isReady, System.Func<Transform> getAvatar, System.Func<Tilemap> getTilemap, System.Func<HashSet<Vector3Int>> getBlockedCells)
-        {
-            if (existing != null) return existing;
+            // Check if we already have it in the scene
+            field = Object.FindFirstObjectByType<T>();
+            if (field != null)
+                return field;
 
-            GameController controller = FindOrCreateComponent<GameController>("GameController");
-            if (isReady())
+            // Otherwise, create it
+            GameObject obj = new GameObject(objectName ?? typeof(T).Name);
+            field = obj.AddComponent<T>();
+
+            // Special cases:
+            if (typeof(T) == typeof(GameController))
             {
-                controller.Initialize(getAvatar(), getTilemap(), getBlockedCells());
+                if (context != null && context.IsReady())
+                {
+                    var controller = field as GameController;
+                    controller.Initialize(context.Avatar, context.Tilemap, context.BlockedCells);
+                }
             }
 
-            return controller;
-        }
+            // Add more special component cases here if needed
 
-        public static MovementQueueManager FindOrCreateMovementQueue(MovementQueueManager existing)
-        {
-            if (existing != null) return existing;
-
-            return FindOrCreateComponent<MovementQueueManager>("MovementQueueManager");
+            return field;
         }
     }
 }
