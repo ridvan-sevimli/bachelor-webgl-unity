@@ -33,10 +33,16 @@ namespace Manager
         public HashSet<Vector3Int> BlockedCells = new();
 
         private GameController _gameController;
-        public GameController GameController => _gameController ??= FindOrCreateGameController();
+        public GameController GameController => _gameController ??= ComponentFactory.FindOrCreateGameController(
+            _gameController,
+            IsReady,
+            () => _avatar,
+            () => _tilemap,
+            () => BlockedCells
+        );
 
         private MovementQueueManager _movementQueue;
-        public MovementQueueManager MovementQueue => _movementQueue ??= FindOrCreateMovementQueue();
+        public MovementQueueManager MovementQueue => _movementQueue ??= ComponentFactory.FindOrCreateMovementQueue(_movementQueue);
 
         private readonly InterpreterManager _interpreterManager = new(); // no need for lazy here
 
@@ -209,27 +215,6 @@ namespace Manager
             Debug.Log("Registering registerAvatar...");
             if (obj == null) throw new ArgumentNullException(nameof(obj), "Avatar GameObject is null.");
             _avatar = obj.transform;
-        }
-
-        private GameController FindOrCreateGameController()
-        {
-            if (_gameController != null) return _gameController;
-
-            _gameController = ComponentFactory.FindOrCreateComponent<GameController>("GameController");
-
-            if (IsReady())
-            {
-                _gameController.Initialize(_avatar, _tilemap, BlockedCells);
-            }
-
-            return _gameController;
-        }
-        private MovementQueueManager FindOrCreateMovementQueue()
-        {
-            if (_movementQueue != null) return _movementQueue;
-
-            _movementQueue = ComponentFactory.FindOrCreateComponent<MovementQueueManager>("MovementQueueManager");
-            return _movementQueue;
         }
         
         private void LoadLevelByIndex(int newSceneIndex, Action<Scene> onSceneLoaded = null)
