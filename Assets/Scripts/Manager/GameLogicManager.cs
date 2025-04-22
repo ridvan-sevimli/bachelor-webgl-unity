@@ -7,6 +7,9 @@ using System.Collections;
 using System.Collections.Generic;
 using LuaHardwire;
 using Controller;
+using Factory;
+
+
 
 namespace Manager
 {
@@ -32,13 +35,14 @@ namespace Manager
         private static readonly Vector3Int InitialVector = new(0, 0, 0);
         private Vector3Int _startCell = InitialVector;
         private Vector3Int _endCell = InitialVector;
+        
+        private GameController _gameController;
+        private MovementQueueManager _movementQueue;
         public HashSet<Vector3Int> BlockedCells = new();
 
-        private GameController _gameController;
-        public GameController GameController => ComponentFactory.Ensure(ref _gameController, "GameController", this);
-
-        private MovementQueueManager _movementQueue;
-        public MovementQueueManager MovementQueue => ComponentFactory.Ensure(ref _movementQueue, "MovementQueueManager", this);
+        
+        public GameController GameController => ComponentFactory.Ensure(ref _gameController, ComponentType.GameController, this);
+        public MovementQueueManager MovementQueue => ComponentFactory.Ensure(ref _movementQueue, ComponentType.MovementQueueManager, this);
 
         private readonly InterpreterManager _interpreterManager = new(); // no need for lazy here
 
