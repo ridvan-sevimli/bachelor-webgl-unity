@@ -19,26 +19,26 @@ namespace Manager
         public Sprite startSprite;
         public Sprite endSprite;
 
-        [Header("Debug Mode")] public bool showSystemLayer = false;
+        [Header("Debug Mode")] public bool showSystemLayer;
 
         public static GameLogicManager Instance { get; private set; }
 
-        private Tilemap tilemap = null;
-        private GameObject systemLayer = null;
-        private Transform avatar = null;
+        private Tilemap _tilemap;
+        private GameObject _systemLayer;
+        private Transform _avatar;
 
-        private static readonly Vector3Int initialVector = new(0, 0, 0);
-        private Vector3Int startCell = initialVector;
-        private Vector3Int endCell = initialVector;
-        public HashSet<Vector3Int> blockedCells = new();
+        private static readonly Vector3Int InitialVector = new(0, 0, 0);
+        private Vector3Int _startCell = InitialVector;
+        private Vector3Int _endCell = InitialVector;
+        public HashSet<Vector3Int> BlockedCells = new();
 
         private GameController _gameController;
-        public GameController gameController => _gameController != null ? _gameController : FindOrCreateGameController();
-
-        private InterpreterManager interpreterManager = new InterpreterManager();
+        public GameController GameController => _gameController ??= FindOrCreateGameController();
 
         private MovementQueueManager _movementQueue;
-        public MovementQueueManager MovementQueue => _movementQueue != null ? _movementQueue : FindOrCreateMovementQueue();
+        public MovementQueueManager MovementQueue => _movementQueue ??= FindOrCreateMovementQueue();
+
+        private readonly InterpreterManager _interpreterManager = new(); // no need for lazy here
 
         void Awake()
         {
@@ -57,13 +57,13 @@ namespace Manager
 
         public void Start()
         {
-            interpreterManager.RegisterInterpreter("lua");
+            _interpreterManager.RegisterInterpreter("lua");
         #if !UNITY_EDITOR && UNITY_WEBGL    
             WebGLInput.captureAllKeyboardInput = false;
         #endif
 
         #if UNITY_EDITOR
-            interpreterManager.CreateLuaMethodSignatures();
+            _interpreterManager.CreateLuaMethodSignatures();
         #endif
 
             InitializeScene();
@@ -71,30 +71,30 @@ namespace Manager
 
         public void MoveAvatar(Move move)
         {
-            if (!isReady())
+            if (!IsReady())
             {
                 Debug.LogWarning("MoveAvatarFromJS called before system ready.");
                 return;
             }
 
-            gameController?.MoveAvatar(move);
+            GameController?.MoveAvatar(move);
         }
 
         void Update()
         {
-            if (tilemap == null)
+            if (_tilemap == null)
             {
                 Debug.LogWarning("Tilemap not set.");
                 return;
             }
 
-            if (systemLayer == null)
+            if (_systemLayer == null)
             {
                 Debug.LogWarning("System layer not set.");
                 return;
             }
 
-            if (avatar == null)
+            if (_avatar == null)
             {
                 Debug.LogWarning("Avatar not set.");
                 return;
@@ -116,7 +116,7 @@ namespace Manager
                     return;
                 }
 
-                renderAllTilemapLayers(gridRoot);
+                RenderAllTilemapLayers(gridRoot);
 
                 Tilemap tilemap = gridRoot.GetComponentInChildren<Tilemap>();
                 if (tilemap == null)
@@ -149,7 +149,7 @@ namespace Manager
             });
         }
 
-        private void renderAllTilemapLayers(Grid gridRoot)
+        private static void RenderAllTilemapLayers(Grid gridRoot)
         {
             Tilemap[] tilemaps = gridRoot.GetComponentsInChildren<Tilemap>();
 
@@ -163,52 +163,52 @@ namespace Manager
             }
         }
 
-        public void registerSystemLayer(GameObject obj)
+        public void RegisterSystemLayer(GameObject obj)
         {
             Debug.Log("Registering registerSystemLayer...");
             if (obj == null) throw new ArgumentNullException(nameof(obj), "System layer GameObject is null.");
 
-            tilemap = obj.GetComponent<Tilemap>();
-            if (tilemap == null)
+            _tilemap = obj.GetComponent<Tilemap>();
+            if (_tilemap == null)
                 throw new Exception("Tilemap component not found on system layer GameObject.");
 
-            TilemapRenderer renderer = obj.GetComponent<TilemapRenderer>();
-            if (renderer == null)
+            TilemapRenderer tilemapRenderer = obj.GetComponent<TilemapRenderer>();
+            if (tilemapRenderer == null)
                 throw new Exception("TilemapRenderer component not found on system layer GameObject.");
 
-            renderer.enabled = showSystemLayer;
+            tilemapRenderer.enabled = showSystemLayer;
 
-            BoundsInt bounds = tilemap.cellBounds;
+            BoundsInt bounds = _tilemap.cellBounds;
             foreach (Vector3Int cellPosition in bounds.allPositionsWithin)
             {
-                TileBase tileBase = tilemap.GetTile(cellPosition);
+                TileBase tileBase = _tilemap.GetTile(cellPosition);
                 if (tileBase is Tile tile)
                 {
                     Sprite tileSprite = tile.sprite;
 
                     if (tileSprite == collisionSprite)
                     {
-                        blockedCells.Add(cellPosition);
+                        BlockedCells.Add(cellPosition);
                     }
                     else if (tileSprite == startSprite)
                     {
-                        startCell = cellPosition;
+                        _startCell = cellPosition;
                     }
                     else if (tileSprite == endSprite)
                     {
-                        endCell = cellPosition;
+                        _endCell = cellPosition;
                     }
                 }
             }
 
-            systemLayer = obj;
+            _systemLayer = obj;
         }
 
-        public void registerAvatar(GameObject obj)
+        public void RegisterAvatar(GameObject obj)
         {
             Debug.Log("Registering registerAvatar...");
             if (obj == null) throw new ArgumentNullException(nameof(obj), "Avatar GameObject is null.");
-            avatar = obj.transform;
+            _avatar = obj.transform;
         }
 
         private GameController FindOrCreateGameController()
@@ -217,9 +217,9 @@ namespace Manager
 
             _gameController = ComponentFactory.FindOrCreateComponent<GameController>("GameController");
 
-            if (isReady())
+            if (IsReady())
             {
-                _gameController.Initialize(avatar, tilemap, blockedCells);
+                _gameController.Initialize(_avatar, _tilemap, BlockedCells);
             }
 
             return _gameController;
@@ -272,30 +272,30 @@ namespace Manager
             }
         }
 
-        private bool isReady()
+        private bool IsReady()
         {
-            return tilemap != null &&
-                   systemLayer != null &&
-                   avatar != null;
+            return _tilemap != null &&
+                   _systemLayer != null &&
+                   _avatar != null;
         }
 
         public void SwitchLevelByIndex(int newSceneIndex)
         {
-            LoadLevelByIndex(newSceneIndex, null);
+            LoadLevelByIndex(newSceneIndex);
         }
 
-        public void onReset()
+        public void OnReset()
         {
-            if (!isReady()) throw new NullReferenceException("Not ready.");
+            if (!IsReady()) throw new NullReferenceException("Not ready.");
         }
 
-        public void onRun(string code)
+        public void OnRun(string code)
         {
-            if (!isReady()) return;
+            if (!IsReady()) return;
 
             try
             {
-                interpreterManager.ExecuteCode(code);
+                _interpreterManager.ExecuteCode(code);
             }
             catch (ScriptRuntimeException ex)
             {

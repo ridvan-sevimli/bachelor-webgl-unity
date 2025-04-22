@@ -15,7 +15,7 @@ namespace ObjectConnector
 
         void Awake()
         {
-            GameLogicManager.Instance.registerAvatar(this.gameObject);
+            GameLogicManager.Instance.RegisterAvatar(this.gameObject);
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
 

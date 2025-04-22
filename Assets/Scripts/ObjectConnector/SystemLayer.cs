@@ -7,7 +7,7 @@ namespace ObjectConnector
     {
         void Awake()
         {
-            GameLogicManager.Instance.registerSystemLayer(this.gameObject);
+            GameLogicManager.Instance.RegisterSystemLayer(this.gameObject);
         }
     }
 }
