@@ -9,8 +9,6 @@ using LuaHardwire;
 using Controller;
 using Factory;
 
-
-
 namespace Manager
 {
     [DefaultExecutionOrder(-2)]
@@ -39,12 +37,9 @@ namespace Manager
         private GameController _gameController;
         private MovementQueueManager _movementQueue;
         public HashSet<Vector3Int> BlockedCells = new();
-
-        
         public GameController GameController => ComponentFactory.Ensure(ref _gameController, ComponentType.GameController, this);
         public MovementQueueManager MovementQueue => ComponentFactory.Ensure(ref _movementQueue, ComponentType.MovementQueueManager, this);
-
-        private readonly InterpreterManager _interpreterManager = new(); // no need for lazy here
+        private IInterpreter _interpreter;
 
         void Awake()
         {
@@ -63,13 +58,16 @@ namespace Manager
 
         public void Start()
         {
-            _interpreterManager.RegisterInterpreter("lua");
+            _interpreter = InterpreterFactory.CreateInterpreter(Language.Lua);
         #if !UNITY_EDITOR && UNITY_WEBGL    
             WebGLInput.captureAllKeyboardInput = false;
         #endif
 
         #if UNITY_EDITOR
-            _interpreterManager.CreateLuaMethodSignatures();
+            if (_interpreter is InterpreterManager lua)
+            {
+                lua.CreateLuaMethodSignatures();
+            }
         #endif
 
             InitializeScene();
@@ -277,10 +275,9 @@ namespace Manager
         public void OnRun(string code)
         {
             if (!IsReady()) return;
-
             try
             {
-                _interpreterManager.ExecuteCode(code);
+                _interpreter.ExecuteCode(code);
             }
             catch (ScriptRuntimeException ex)
             {
