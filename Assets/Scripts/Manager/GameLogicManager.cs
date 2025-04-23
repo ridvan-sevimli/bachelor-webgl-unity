@@ -5,6 +5,7 @@ using MoonSharp.Interpreter;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using LuaHardwire;
 using Controller;
 using Factory;
@@ -30,7 +31,7 @@ namespace Manager
         public Tilemap Tilemap => _tilemap;
         public Transform Avatar => _avatar;
 
-        private static readonly Vector3Int InitialVector = new(0, 0, 0);
+        private static readonly Vector3Int InitialVector = new(0, 0, 0); 
         private Vector3Int _startCell = InitialVector;
         private Vector3Int _endCell = InitialVector;
         
@@ -149,7 +150,7 @@ namespace Manager
 
                 float finalSize = Mathf.Max(sizeBasedOnHeight, sizeBasedOnWidth) * 1.1f;
                 Camera.main.orthographicSize = finalSize;
-                LoadLevelByIndex(1);
+                LoadLevelByIndex(GameConfig.Level.DefaultStartLevel);
             });
         }
 
@@ -222,7 +223,7 @@ namespace Manager
 
         private IEnumerator UnloadAllExceptBaseAndLoad(int newSceneIndex, Action<Scene> onSceneLoaded)
         {
-            string baseSceneName = "MaincScene";
+            string baseSceneName = GameConfig.Level.BaseSceneName;
 
             List<Scene> scenesToUnload = new();
             for (int i = 0; i < SceneManager.sceneCount; i++)

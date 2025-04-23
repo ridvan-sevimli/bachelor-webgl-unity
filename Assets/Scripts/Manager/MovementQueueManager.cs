@@ -2,13 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Config;
 
 namespace Manager
 {
     public class MovementQueueManager : MonoBehaviour
     {
-        private readonly Queue<Action> _moveQueue = new();
         private bool _isProcessing;
+        private const int QueueNotEmptyThreshold = 0;
+        private readonly Queue<Action> _moveQueue = new();
+        
 
         public void Enqueue(Action action)
         {
@@ -21,13 +24,13 @@ namespace Manager
         {
             _isProcessing = true;
 
-            while (_moveQueue.Count > 0) //TODO: Magic number change to field
+            while (_moveQueue.Count > QueueNotEmptyThreshold) 
             {
                 var move = _moveQueue.Dequeue();
                 move.Invoke();
 
                 // Wait for a bit before next command
-                yield return new WaitForSeconds(1.0f); // TODO: Magic float should be in a config class or something
+                yield return new WaitForSeconds(GameConfig.MovementQueue.CommandDelaySeconds);
             }
 
             _isProcessing = false;

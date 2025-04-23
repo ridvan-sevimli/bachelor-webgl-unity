@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
+using Config;
 using ObjectConnector;
 using Avatar = ObjectConnector.Avatar;
 
@@ -15,7 +16,7 @@ namespace Controller
         private Quaternion _targetRotation;
         private Vector3Int _directionVector;
         private HashSet<Vector3Int> _blockedCells;
-        private Face _currentFacing = Face.Front; //TODO: Change to a config class or something Default facing 
+        private Face _currentFacing = GameConfig.Avatar.DefaultFacing;
 
         public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
         {

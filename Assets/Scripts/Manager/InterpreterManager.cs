@@ -1,6 +1,7 @@
 using UnityEngine;
 using MoonSharp.Interpreter;
 using Player;
+using Config;
 #if UNITY_EDITOR
 using MoonSharp.Interpreter.Serialization; // needed for DUMP
 #endif
@@ -20,7 +21,7 @@ namespace Manager
         public void InitializeLua()
         {
             _scriptEngine = new Script();
-            _scriptEngine.Globals.Set("Robot", UserData.Create(ScriptableObject.CreateInstance(typeof(Robot)))); //TODO: Robot should not be a string
+            _scriptEngine.Globals.Set(GameConfig.Lua.Globals.Robot, UserData.Create(ScriptableObject.CreateInstance(typeof(Robot))));
         }
 
         public void ExecuteCode(string code)
@@ -32,7 +33,7 @@ namespace Manager
             public void CreateLuaMethodSignatures()
             {
                 Table dump = UserData.GetDescriptionOfRegisteredTypes(true);
-                var outpath = Application.dataPath + "/Scripts/Hardwire/LuaMethodSignatures.lua"; //TODO: should be in a config class or something
+                var outpath = Application.dataPath + GameConfig.Lua.DumpPath; 
                 System.IO.File.WriteAllText(outpath, dump.Serialize());
             }
         #endif
