@@ -65,8 +65,6 @@ namespace Manager
                 lua.CreateLuaMethodSignatures();
             }
         #endif
-
-            InitializeScene();
         }
 
         public void MoveAvatar(Move move)
@@ -101,9 +99,9 @@ namespace Manager
             }
         }
 
-        private void InitializeScene()
+        private void InitializeScene(int sceneIndex)
         {
-            LoadLevelByIndex(1, (loadedScene) =>
+            LoadLevelByIndex(sceneIndex, (loadedScene) =>
             {
                 GameObject[] rootObjects = loadedScene.GetRootGameObjects();
                 Grid gridRoot = Array.Find(rootObjects, obj => obj.GetComponent<Grid>() != null)?.GetComponent<Grid>();
@@ -250,6 +248,7 @@ namespace Manager
 
         public void SwitchLevelByIndex(int newSceneIndex)
         {
+            InitializeScene(newSceneIndex);
             LoadLevelByIndex(newSceneIndex);
         }
 
