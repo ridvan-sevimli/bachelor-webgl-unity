@@ -99,8 +99,6 @@ namespace Manager
                 Debug.LogWarning("Avatar not set.");
                 return;
             }
-
-            Debug.Log("Szene initialisiert initialisiert.");
         }
 
         private void InitializeScene()
@@ -145,7 +143,7 @@ namespace Manager
 
                 float finalSize = Mathf.Max(sizeBasedOnHeight, sizeBasedOnWidth) * 1.1f;
                 Camera.main.orthographicSize = finalSize;
-                LoadLevelByIndex(GameConfig.Level.DefaultStartLevel);
+                //LoadLevelByIndex(GameConfig.Level.DefaultStartLevel);
             });
         }
 

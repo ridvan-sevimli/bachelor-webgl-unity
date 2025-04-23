@@ -19,7 +19,7 @@ namespace Config
         public static class Level
         {
             public const int DefaultStartLevel = 1;
-            public const string BaseSceneName = "MaincScene";
+            public const string BaseSceneName = "MainScene";
         }
 
         public static class Avatar
