@@ -9,57 +9,54 @@ namespace Controller
 
     public class GameController : MonoBehaviour
     {
-        private Transform avatar;
-        private Tilemap tilemap;
-        private HashSet<Vector3Int> blockedCells;
-
-        private Quaternion targetRotation;
-
-        private Vector3Int avatarCell;
-        
-        private Face currentFacing = Face.Front; // Default facing
+        private Transform _avatar;
+        private Tilemap _tilemap;
+        private Vector3Int _avatarCell;
+        private Quaternion _targetRotation;
+        private Vector3Int _directionVector;
+        private HashSet<Vector3Int> _blockedCells;
+        private Face _currentFacing = Face.Front; //TODO: Change to a config class or something Default facing 
 
         public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
         {
-            this.avatar = avatar;
-            this.tilemap = tilemap;
-            this.blockedCells = blockedCells;
-            this.avatarCell = tilemap.WorldToCell(avatar.position);
+            this._avatar = avatar;
+            this._tilemap = tilemap;
+            this._blockedCells = blockedCells;
+            this._avatarCell = tilemap.WorldToCell(avatar.position);
         }
 
         public void MoveAvatar(Move move)
         {
-            if (avatar == null || tilemap == null)
+            if (_avatar == null || _tilemap == null)
             {
                 Debug.LogWarning("GameController not initialized yet.");
                 return;
             }
 
-            Vector3Int directionVector = Vector3Int.zero;
 
             switch (move)
             {
                 case Move.Up:
-                    directionVector = Vector3Int.up;
-                    currentFacing = Face.Back;
+                    _directionVector = Vector3Int.up;
+                    _currentFacing = Face.Back;
                     SetAvatarFacing(Face.Back);
                     break;
 
                 case Move.Down:
-                    directionVector = Vector3Int.down;
-                    currentFacing = Face.Front;
+                    _directionVector = Vector3Int.down;
+                    _currentFacing = Face.Front;
                     SetAvatarFacing(Face.Front);
                     break;
 
                 case Move.Left:
-                    directionVector = Vector3Int.left;
-                    currentFacing = Face.Left;
+                    _directionVector = Vector3Int.left;
+                    _currentFacing = Face.Left;
                     SetAvatarFacing(Face.Left);
                     break;
 
                 case Move.Right:
-                    directionVector = Vector3Int.right;
-                    currentFacing = Face.Right;
+                    _directionVector = Vector3Int.right;
+                    _currentFacing = Face.Right;
                     SetAvatarFacing(Face.Right);
                     break;
 
@@ -84,31 +81,31 @@ namespace Controller
                     return;
             }
 
-            Vector3Int targetCell = avatarCell + directionVector;
+            Vector3Int targetCell = _avatarCell + _directionVector;
 
-            if (blockedCells != null && blockedCells.Contains(targetCell))
+            if (_blockedCells != null && _blockedCells.Contains(targetCell))
             {
                 Debug.Log($"Movement blocked at: {targetCell}");
                 return;
             }
 
-            avatarCell = targetCell;
-            avatar.position = tilemap.GetCellCenterWorld(targetCell);
+            _avatarCell = targetCell;
+            _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
         }
 
         private void MoveRelative(bool forward)
         {
-            Vector3Int moveVector = GetMoveVector(forward ? currentFacing : Opposite(currentFacing));
-            Vector3Int targetCell = avatarCell + moveVector;
+            Vector3Int moveVector = GetMoveVector(forward ? _currentFacing : Opposite(_currentFacing));
+            Vector3Int targetCell = _avatarCell + moveVector;
 
-            if (blockedCells != null && blockedCells.Contains(targetCell))
+            if (_blockedCells != null && _blockedCells.Contains(targetCell))
             {
                 Debug.Log($"Movement blocked at: {targetCell}");
                 return;
             }
 
-            avatarCell = targetCell;
-            avatar.position = tilemap.GetCellCenterWorld(targetCell);
+            _avatarCell = targetCell;
+            _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
         }
 
         private Vector3Int GetMoveVector(Face facing)
@@ -130,11 +127,11 @@ namespace Controller
 
         private void RotateFacing(bool clockwise)
         {
-            currentFacing = clockwise
-                ? (Face)(((int)currentFacing + 1) % 4)
-                : (Face)(((int)currentFacing + 3) % 4);
+            _currentFacing = clockwise
+                ? (Face)(((int)_currentFacing + 1) % 4)
+                : (Face)(((int)_currentFacing + 3) % 4);
 
-            switch (currentFacing)
+            switch (_currentFacing)
             {
                 case Face.Back:
                     SetAvatarFacing(Face.Back);
@@ -153,7 +150,7 @@ namespace Controller
 
         private void SetAvatarFacing(Face face)
         {
-            Avatar avatarScript = avatar.GetComponent<Avatar>();
+            Avatar avatarScript = _avatar.GetComponent<Avatar>();
             if (avatarScript != null)
             {
                 avatarScript.RenderFace(face);
