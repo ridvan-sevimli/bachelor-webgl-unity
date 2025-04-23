@@ -30,11 +30,6 @@ namespace Manager
         private Transform _avatar;
         public Tilemap Tilemap => _tilemap;
         public Transform Avatar => _avatar;
-
-        private static readonly Vector3Int InitialVector = new(0, 0, 0); 
-        private Vector3Int _startCell = InitialVector;
-        private Vector3Int _endCell = InitialVector;
-        
         private GameController _gameController;
         private MovementQueueManager _movementQueue;
         public HashSet<Vector3Int> BlockedCells = new();
@@ -194,14 +189,6 @@ namespace Manager
                     if (tileSprite == collisionSprite)
                     {
                         BlockedCells.Add(cellPosition);
-                    }
-                    else if (tileSprite == startSprite)
-                    {
-                        _startCell = cellPosition;
-                    }
-                    else if (tileSprite == endSprite)
-                    {
-                        _endCell = cellPosition;
                     }
                 }
             }
