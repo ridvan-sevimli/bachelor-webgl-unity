@@ -1,0 +1,7 @@
+scenes:
+  - index: 0
+    name: MaincScene
+    path: Assets/Scenes/MaincScene.unity
+  - index: 1
+    name: BasicMap
+    path: Assets/Scenes/Maps/BasicMap.unity
