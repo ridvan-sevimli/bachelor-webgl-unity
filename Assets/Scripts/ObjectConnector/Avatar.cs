@@ -11,24 +11,24 @@ namespace ObjectConnector
         [SerializeField] private Sprite leftSprite;
         [SerializeField] private Sprite rightSprite;
 
-        private SpriteRenderer spriteRenderer;
+        private SpriteRenderer _spriteRenderer;
 
         void Awake()
         {
             GameLogicManager.Instance.RegisterAvatar(this.gameObject);
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
         public void RenderFace(Face face)
         {
-            if (spriteRenderer == null) return;
+            if (_spriteRenderer == null) return;
 
             switch (face)
             {
-                case Face.Front: spriteRenderer.sprite = frontSprite; break;
-                case Face.Back: spriteRenderer.sprite = backSprite; break;
-                case Face.Left: spriteRenderer.sprite = leftSprite; break;
-                case Face.Right: spriteRenderer.sprite = rightSprite; break;
+                case Face.Front: _spriteRenderer.sprite = frontSprite; break;
+                case Face.Back: _spriteRenderer.sprite = backSprite; break;
+                case Face.Left: _spriteRenderer.sprite = leftSprite; break;
+                case Face.Right: _spriteRenderer.sprite = rightSprite; break;
             }
         }
     }

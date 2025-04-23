@@ -9,7 +9,7 @@ namespace Manager
 {
     public class InterpreterManager : IInterpreter
     {
-        private Script scriptEngine;
+        private Script _scriptEngine;
 
         public InterpreterManager()
         {
@@ -19,20 +19,20 @@ namespace Manager
 
         public void InitializeLua()
         {
-            scriptEngine = new Script();
-            scriptEngine.Globals.Set("Robot", UserData.Create(ScriptableObject.CreateInstance(typeof(Robot))));
+            _scriptEngine = new Script();
+            _scriptEngine.Globals.Set("Robot", UserData.Create(ScriptableObject.CreateInstance(typeof(Robot)))); //TODO: Robot should not be a string
         }
 
         public void ExecuteCode(string code)
         {
-            scriptEngine.DoString(code);
+            _scriptEngine.DoString(code);
         }
 
         #if UNITY_EDITOR
             public void CreateLuaMethodSignatures()
             {
                 Table dump = UserData.GetDescriptionOfRegisteredTypes(true);
-                var outpath = Application.dataPath + "/Scripts/Hardwire/LuaMethodSignatures.lua";
+                var outpath = Application.dataPath + "/Scripts/Hardwire/LuaMethodSignatures.lua"; //TODO: should be in a config class or something
                 System.IO.File.WriteAllText(outpath, dump.Serialize());
             }
         #endif

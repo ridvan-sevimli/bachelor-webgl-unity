@@ -5,14 +5,14 @@ namespace UI
 {
     public class BookUIController : MonoBehaviour
     {
-        private Label contentLabel;
+        private Label _contentLabel;
 
         void OnEnable()
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
 
             // Referenzen holen
-            contentLabel = root.Q<Label>("ContentLabel");
+            _contentLabel = root.Q<Label>("ContentLabel");
 
             root.Q<Button>("Chapter1Button").clicked += () =>
                 ShowContent("Willkommen zu Kapitel 1\nHier beginnt deine Reise...");
@@ -26,7 +26,7 @@ namespace UI
 
         void ShowContent(string text)
         {
-            contentLabel.text = text;
+            _contentLabel.text = text;
         }
     }
 }
