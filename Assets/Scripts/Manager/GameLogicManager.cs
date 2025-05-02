@@ -28,10 +28,11 @@ namespace Manager
         private Tilemap _tilemap;
         private GameObject _systemLayer;
         private Transform _avatar;
-        public Tilemap Tilemap => _tilemap;
-        public Transform Avatar => _avatar;
         private GameController _gameController;
         private MovementQueueManager _movementQueue;
+        
+        public Tilemap Tilemap => _tilemap;
+        public Transform Avatar => _avatar;
         
         private static readonly Vector3Int initialVector = new(0, 0, 0);
         private Vector3Int startCell = initialVector;
@@ -158,7 +159,6 @@ namespace Manager
 
             foreach (Tilemap tm in tilemaps)
             {
-                Debug.Log(tm)
                 TilemapRenderer renderer = tm.GetComponent<TilemapRenderer>();
                 if (renderer != null)
                 {
