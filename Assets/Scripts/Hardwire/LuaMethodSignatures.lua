@@ -5,14 +5,14 @@ ${
 	["MoonSharp.Interpreter.Serialization.Json.JsonNull"] = ${
 		skip = true,
 	},
-	["Player.Robot"] = ${
+	["Player.Robo"] = ${
 		visibility = "public",
 		class = "MoonSharp.Interpreter.Interop.StandardUserDataDescriptor",
 		members = ${
 			__new = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "__new",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -20,160 +20,103 @@ ${
 						ctor = true,
 						special = true,
 						visibility = "public",
-						ret = "Player.Robot",
-						decltype = "Player.Robot",
+						ret = "Player.Robo",
+						decltype = "Player.Robo",
 						static = true,
 						extension = false,
 						params = ${ },
 					},
 				},
 			},
-			hoch = ${
+			imUhrzeigersinnDrehen = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "hoch",
-				decltype = "Player.Robot",
+				name = "imUhrzeigersinnDrehen",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "hoch",
+						name = "imUhrzeigersinnDrehen",
 						ctor = false,
 						special = false,
 						visibility = "public",
 						ret = "System.Void",
-						decltype = "Player.Robot",
+						decltype = "Player.Robo",
 						static = false,
 						extension = false,
 						params = ${ },
 					},
 				},
 			},
-			runter = ${
+			gegenUhrzeigersinnDrehen = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "runter",
-				decltype = "Player.Robot",
+				name = "gegenUhrzeigersinnDrehen",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "runter",
+						name = "gegenUhrzeigersinnDrehen",
 						ctor = false,
 						special = false,
 						visibility = "public",
 						ret = "System.Void",
-						decltype = "Player.Robot",
+						decltype = "Player.Robo",
 						static = false,
 						extension = false,
 						params = ${ },
 					},
 				},
 			},
-			links = ${
+			nachVorne = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "links",
-				decltype = "Player.Robot",
+				name = "nachVorne",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "links",
+						name = "nachVorne",
 						ctor = false,
 						special = false,
 						visibility = "public",
 						ret = "System.Void",
-						decltype = "Player.Robot",
+						decltype = "Player.Robo",
 						static = false,
 						extension = false,
 						params = ${ },
 					},
 				},
 			},
-			rechts = ${
+			nachHinten = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "rechts",
-				decltype = "Player.Robot",
+				name = "nachHinten",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "rechts",
+						name = "nachHinten",
 						ctor = false,
 						special = false,
 						visibility = "public",
 						ret = "System.Void",
-						decltype = "Player.Robot",
+						decltype = "Player.Robo",
 						static = false,
 						extension = false,
 						params = ${ },
 					},
 				},
 			},
-			rechtsDrehen = ${
+			istWegFrei = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "rechtsDrehen",
-				decltype = "Player.Robot",
+				name = "istWegFrei",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "rechtsDrehen",
+						name = "istWegFrei",
 						ctor = false,
 						special = false,
 						visibility = "public",
 						ret = "System.Void",
-						decltype = "Player.Robot",
-						static = false,
-						extension = false,
-						params = ${ },
-					},
-				},
-			},
-			linksDrehen = ${
-				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "linksDrehen",
-				decltype = "Player.Robot",
-				overloads = ${
-					[1] = ${
-						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "linksDrehen",
-						ctor = false,
-						special = false,
-						visibility = "public",
-						ret = "System.Void",
-						decltype = "Player.Robot",
-						static = false,
-						extension = false,
-						params = ${ },
-					},
-				},
-			},
-			nachVorneBewegen = ${
-				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "nachVorneBewegen",
-				decltype = "Player.Robot",
-				overloads = ${
-					[1] = ${
-						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "nachVorneBewegen",
-						ctor = false,
-						special = false,
-						visibility = "public",
-						ret = "System.Void",
-						decltype = "Player.Robot",
-						static = false,
-						extension = false,
-						params = ${ },
-					},
-				},
-			},
-			nachHintenBewegen = ${
-				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "nachHintenBewegen",
-				decltype = "Player.Robot",
-				overloads = ${
-					[1] = ${
-						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "nachHintenBewegen",
-						ctor = false,
-						special = false,
-						visibility = "public",
-						ret = "System.Void",
-						decltype = "Player.Robot",
+						decltype = "Player.Robo",
 						static = false,
 						extension = false,
 						params = ${ },
@@ -183,7 +126,7 @@ ${
 			SetDirty = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "SetDirty",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -202,7 +145,7 @@ ${
 			GetInstanceID = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "GetInstanceID",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -221,7 +164,7 @@ ${
 			GetHashCode = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "GetHashCode",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -240,7 +183,7 @@ ${
 			Equals = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "Equals",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -270,7 +213,7 @@ ${
 			get_name = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "get_name",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -289,7 +232,7 @@ ${
 			set_name = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "set_name",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -319,7 +262,7 @@ ${
 			get_hideFlags = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "get_hideFlags",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -338,7 +281,7 @@ ${
 			set_hideFlags = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "set_hideFlags",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -368,7 +311,7 @@ ${
 			ToString = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "ToString",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
@@ -387,7 +330,7 @@ ${
 			GetType = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "GetType",
-				decltype = "Player.Robot",
+				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",

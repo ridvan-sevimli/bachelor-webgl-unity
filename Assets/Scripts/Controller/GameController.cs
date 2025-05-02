@@ -26,6 +26,20 @@ namespace Controller
             this._avatarCell = tilemap.WorldToCell(avatar.position);
         }
 
+        public void TeleportAvatar(Vector3Int targetCell)
+        {
+            if (_avatar == null || _tilemap == null)
+            {
+                Debug.LogWarning("GameController not initialized yet.");
+                return;
+            }
+        
+            _currentFacing = Face.Front;
+            SetAvatarFacing(Face.Front);
+            _avatarCell = targetCell;
+            _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
+        }
+
         public void MoveAvatar(Move move)
         {
             if (_avatar == null || _tilemap == null)
@@ -156,6 +170,19 @@ namespace Controller
             {
                 avatarScript.RenderFace(face);
             }
+        }
+
+        public bool IsCellInFrontBlocked()
+        {
+            if (_avatar == null || _tilemap == null)
+            {
+                Debug.LogWarning("GameController not initialized yet.");
+                return false;
+            }
+        
+            Vector3Int frontCell = _avatarCell + GetMoveVector(_currentFacing);
+        
+            return _blockedCells != null && _blockedCells.Contains(frontCell);
         }
     }
 }

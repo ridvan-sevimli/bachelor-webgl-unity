@@ -2,6 +2,7 @@ using UnityEngine;
 using MoonSharp.Interpreter;
 using Player;
 using Config;
+
 #if UNITY_EDITOR
 using MoonSharp.Interpreter.Serialization; // needed for DUMP
 #endif
@@ -14,14 +15,13 @@ namespace Manager
 
         public InterpreterManager()
         {
-            // You could defer this if needed
             UserData.RegisterAssembly();
         }
 
         public void InitializeLua()
         {
             _scriptEngine = new Script();
-            _scriptEngine.Globals.Set(GameConfig.Lua.Globals.Robot, UserData.Create(ScriptableObject.CreateInstance(typeof(Robot))));
+            _scriptEngine.Globals.Set(GameConfig.Lua.Globals.Robot, UserData.Create(ScriptableObject.CreateInstance(typeof(Robo))));
         }
 
         public void ExecuteCode(string code)

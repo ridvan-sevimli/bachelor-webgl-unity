@@ -17,11 +17,11 @@ namespace Manager
     {
         [Header("Sprite-Zuordnung (im Editor setzen)")]
         public Sprite collisionSprite;
-
         public Sprite startSprite;
         public Sprite endSprite;
 
-        [Header("Debug Mode")] public bool showSystemLayer;
+        [Header("Debug Mode")]
+        public bool showSystemLayer;
 
         public static GameLogicManager Instance { get; private set; }
 
@@ -32,6 +32,10 @@ namespace Manager
         public Transform Avatar => _avatar;
         private GameController _gameController;
         private MovementQueueManager _movementQueue;
+        
+        private static readonly Vector3Int initialVector = new(0, 0, 0);
+        private Vector3Int startCell = initialVector;
+        private Vector3Int endCell = initialVector;
         public HashSet<Vector3Int> BlockedCells = new();
         public GameController GameController => ComponentFactory.Ensure(ref _gameController, ComponentType.GameController, this);
         public MovementQueueManager MovementQueue => ComponentFactory.Ensure(ref _movementQueue, ComponentType.MovementQueueManager, this);
@@ -47,6 +51,10 @@ namespace Manager
             {
                 Destroy(gameObject);
             }
+            
+            #if UNITY_EDITOR
+                InitializeScene(Config.GameConfig.Level.DefaultStartLevel);
+            #endif
 
             // reference dumped code, so it doesnt get stripped
             Wire.Initialize();
@@ -55,29 +63,17 @@ namespace Manager
         public void Start()
         {
             _interpreter = InterpreterFactory.CreateInterpreter(Language.Lua);
-        #if !UNITY_EDITOR && UNITY_WEBGL    
-            WebGLInput.captureAllKeyboardInput = false;
-        #endif
-
-        #if UNITY_EDITOR
-            if (_interpreter is InterpreterManager lua)
-            {
-                lua.CreateLuaMethodSignatures();
-            }
-        #endif
+            
+            #if UNITY_EDITOR
+                if (_interpreter is InterpreterManager lua)
+                {
+                    lua.CreateLuaMethodSignatures();
+                }
+            #elif UNITY_WEBGL
+                WebGLInput.captureAllKeyboardInput = false;
+            #endif
         }
-
-        public void MoveAvatar(Move move)
-        {
-            if (!IsReady())
-            {
-                Debug.LogWarning("MoveAvatarFromJS called before system ready.");
-                return;
-            }
-
-            GameController?.MoveAvatar(move);
-        }
-
+        
         void Update()
         {
             if (_tilemap == null)
@@ -99,9 +95,40 @@ namespace Manager
             }
         }
 
+        public void MoveAvatar(Move move)
+        {
+            if (!IsReady())
+            {
+                Debug.LogWarning("MoveAvatarFromJS called before system ready.");
+                return;
+            }
+
+            GameController?.MoveAvatar(move);
+        }
+        
+        private void TeleportAvatarToStart()
+        {
+            TeleportAvatar(startCell);
+        }
+        
+        private void TeleportAvatar(Vector3Int target)
+        {
+            GameController?.TeleportAvatar(target);
+        }
+        
+        public bool ScanFront()
+        {
+            if (this.GameController == null)
+            {
+                return false;
+            }
+            
+            return this.GameController.IsCellInFrontBlocked();
+        }
+
         private void InitializeScene(int sceneIndex)
         {
-            LoadLevelByIndex(sceneIndex, (loadedScene) =>
+            this.LoadLevelByIndex(sceneIndex, (loadedScene) =>
             {
                 GameObject[] rootObjects = loadedScene.GetRootGameObjects();
                 Grid gridRoot = Array.Find(rootObjects, obj => obj.GetComponent<Grid>() != null)?.GetComponent<Grid>();
@@ -141,7 +168,8 @@ namespace Manager
 
                 float finalSize = Mathf.Max(sizeBasedOnHeight, sizeBasedOnWidth) * 1.1f;
                 Camera.main.orthographicSize = finalSize;
-                //LoadLevelByIndex(GameConfig.Level.DefaultStartLevel);
+
+                TeleportAvatarToStart();
             });
         }
 
@@ -186,9 +214,17 @@ namespace Manager
                     {
                         BlockedCells.Add(cellPosition);
                     }
+                    else if (tileSprite == startSprite)
+                    {
+                        startCell = cellPosition;
+                    }
+                    else if (tileSprite == endSprite)
+                    {
+                        endCell = cellPosition;
+                    }
                 }
             }
-
+            
             _systemLayer = obj;
         }
 
@@ -254,7 +290,7 @@ namespace Manager
 
         public void OnReset()
         {
-            if (!IsReady()) throw new NullReferenceException("Not ready.");
+            TeleportAvatarToStart();
         }
 
         public void OnRun(string code)
@@ -262,10 +298,12 @@ namespace Manager
             if (!IsReady()) return;
             try
             {
+                TeleportAvatarToStart();
                 _interpreter.ExecuteCode(code);
             }
             catch (ScriptRuntimeException ex)
             {
+                Debug.LogError(ex);
                 Debug.LogError("Lua Error: " + ex.DecoratedMessage);
             }
         }

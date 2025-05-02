@@ -28,8 +28,7 @@ namespace Manager
             {
                 var move = _moveQueue.Dequeue();
                 move.Invoke();
-
-                // Wait for a bit before next command
+                
                 yield return new WaitForSeconds(GameConfig.MovementQueue.CommandDelaySeconds);
             }
 
