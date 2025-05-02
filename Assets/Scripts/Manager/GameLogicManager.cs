@@ -73,27 +73,6 @@ namespace Manager
                 WebGLInput.captureAllKeyboardInput = false;
             #endif
         }
-        
-        void Update()
-        {
-            if (_tilemap == null)
-            {
-                Debug.LogWarning("Tilemap not set.");
-                return;
-            }
-
-            if (_systemLayer == null)
-            {
-                Debug.LogWarning("System layer not set.");
-                return;
-            }
-
-            if (_avatar == null)
-            {
-                Debug.LogWarning("Avatar not set.");
-                return;
-            }
-        }
 
         public void MoveAvatar(Move move)
         {
@@ -179,6 +158,7 @@ namespace Manager
 
             foreach (Tilemap tm in tilemaps)
             {
+                Debug.Log(tm)
                 TilemapRenderer renderer = tm.GetComponent<TilemapRenderer>();
                 if (renderer != null)
                 {
@@ -189,7 +169,7 @@ namespace Manager
 
         public void RegisterSystemLayer(GameObject obj)
         {
-            Debug.Log("Registering registerSystemLayer...");
+            Debug.Log("RegisterSystemLayer...");
             if (obj == null) throw new ArgumentNullException(nameof(obj), "System layer GameObject is null.");
 
             _tilemap = obj.GetComponent<Tilemap>();
@@ -199,8 +179,6 @@ namespace Manager
             TilemapRenderer tilemapRenderer = obj.GetComponent<TilemapRenderer>();
             if (tilemapRenderer == null)
                 throw new Exception("TilemapRenderer component not found on system layer GameObject.");
-
-            tilemapRenderer.enabled = showSystemLayer;
 
             BoundsInt bounds = _tilemap.cellBounds;
             foreach (Vector3Int cellPosition in bounds.allPositionsWithin)
@@ -230,7 +208,7 @@ namespace Manager
 
         public void RegisterAvatar(GameObject obj)
         {
-            Debug.Log("Registering registerAvatar...");
+            Debug.Log("RegisterAvatar");
             if (obj == null) throw new ArgumentNullException(nameof(obj), "Avatar GameObject is null.");
             _avatar = obj.transform;
         }

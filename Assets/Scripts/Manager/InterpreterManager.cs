@@ -21,7 +21,7 @@ namespace Manager
         public void InitializeLua()
         {
             _scriptEngine = new Script();
-            _scriptEngine.Globals.Set(GameConfig.Lua.Globals.Robot, UserData.Create(ScriptableObject.CreateInstance(typeof(Robo))));
+            _scriptEngine.Globals.Set(GameConfig.Lua.Globals.Robo, UserData.Create(ScriptableObject.CreateInstance(typeof(Robo))));
         }
 
         public void ExecuteCode(string code)

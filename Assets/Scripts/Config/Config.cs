@@ -13,7 +13,7 @@ namespace Config
             public const string DumpPath = "/Scripts/Hardwire/LuaMethodSignatures.lua";
             public static class Globals
             {
-                public const string Robot = "Robot";
+                public const string Robo = "Robo";
             }
         }
         public static class Level
