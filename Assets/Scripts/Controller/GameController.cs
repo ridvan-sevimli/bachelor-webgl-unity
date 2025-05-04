@@ -22,10 +22,10 @@ namespace Controller
 
         public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
         {
-            this._avatar = avatar;
-            this._tilemap = tilemap;
-            this._blockedCells = blockedCells;
-            this._avatarCell = tilemap.WorldToCell(avatar.position);
+            _avatar = avatar;
+            _tilemap = tilemap;
+            _blockedCells = blockedCells;
+            _avatarCell = tilemap.WorldToCell(avatar.position);
         }
 
         public void TeleportAvatar(Vector3Int targetCell)
@@ -53,30 +53,6 @@ namespace Controller
 
             switch (move)
             {
-                case Move.Up:
-                    _directionVector = Vector3Int.up;
-                    _currentFacing = Face.Back;
-                    SetAvatarFacing(Face.Back);
-                    break;
-
-                case Move.Down:
-                    _directionVector = Vector3Int.down;
-                    _currentFacing = Face.Front;
-                    SetAvatarFacing(Face.Front);
-                    break;
-
-                case Move.Left:
-                    _directionVector = Vector3Int.left;
-                    _currentFacing = Face.Left;
-                    SetAvatarFacing(Face.Left);
-                    break;
-
-                case Move.Right:
-                    _directionVector = Vector3Int.right;
-                    _currentFacing = Face.Right;
-                    SetAvatarFacing(Face.Right);
-                    break;
-
                 case Move.RotateRight:
                     RotateFacing(true);
                     return;
@@ -97,17 +73,6 @@ namespace Controller
                     Debug.LogWarning($"Unknown direction command: '{move.ToStringValue()}'");
                     return;
             }
-
-            Vector3Int targetCell = _avatarCell + _directionVector;
-
-            if (_blockedCells != null && _blockedCells.Contains(targetCell))
-            {
-                Debug.Log($"Movement blocked at: {targetCell}");
-                return;
-            }
-
-            _avatarCell = targetCell;
-            _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
         }
 
         private void MoveRelative(bool forward)
