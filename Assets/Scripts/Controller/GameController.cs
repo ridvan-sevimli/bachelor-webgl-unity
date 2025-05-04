@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Config;
 using ObjectConnector;
 using Avatar = ObjectConnector.Avatar;
+using WebCalls;
 
 namespace Controller
 {

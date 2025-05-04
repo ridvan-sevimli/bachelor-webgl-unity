@@ -8,7 +8,7 @@ namespace Player
     [MoonSharpUserData]
     public class Robo : ScriptableObject
     {
-		GameLogicManager gameLogicManager = GameLogicManager.Instance;
+        GameLogicManager gameLogicManager = GameLogicManager.Instance;
 
         private MovementQueueManager Queue => gameLogicManager.MovementQueue;
 
@@ -21,6 +21,6 @@ namespace Player
         public void gegenUhrzeigersinnDrehen() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.RotateLeft));
         public void nachVorne() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Forward));
         public void nachHinten() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Backward));
-		public void istWegFrei() => Queue.Enqueue(() => gameLogicManager.ScanFront());
+        public void istWegFrei() => Queue.Enqueue(() => gameLogicManager.ScanFront());
     }
 }

@@ -1,7 +1,8 @@
+using Config;
 using UnityEngine;
 using MoonSharp.Interpreter;
 using Player;
-using Config;
+
 
 #if UNITY_EDITOR
 using MoonSharp.Interpreter.Serialization; // needed for DUMP
