@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
@@ -77,11 +78,11 @@ namespace Controller
                     break;
 
                 case Move.RotateRight:
-                    RotateFacing(false);
+                    RotateFacing(true);
                     return;
 
                 case Move.RotateLeft:
-                    RotateFacing(true);
+                    RotateFacing(false);
                     return;
 
                 case Move.Forward:
@@ -111,7 +112,7 @@ namespace Controller
 
         private void MoveRelative(bool forward)
         {
-            Vector3Int moveVector = GetMoveVector(forward ? _currentFacing : Opposite(_currentFacing));
+            Vector3Int moveVector = GetMoveVector(_currentFacing, forward);
             Vector3Int targetCell = _avatarCell + moveVector;
 
             if (_blockedCells != null && _blockedCells.Contains(targetCell))
@@ -124,44 +125,28 @@ namespace Controller
             _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
         }
 
-        private Vector3Int GetMoveVector(Face facing)
+        private Vector3Int GetMoveVector(Face facing, bool forward = true)
         {
-            return facing switch
+            Vector3Int vector = facing switch
             {
-                Face.Back => Vector3Int.up,
-                Face.Right => Vector3Int.right,
                 Face.Front => Vector3Int.down,
+                Face.Right => Vector3Int.right,
+                Face.Back => Vector3Int.up,
                 Face.Left => Vector3Int.left,
                 _ => Vector3Int.zero
             };
+            return forward ? vector : -vector;
         }
-
-        private Face Opposite(Face facing)
-        {
-            return (Face)(((int)facing + 2) % 4);
-        }
-
+        
         private void RotateFacing(bool clockwise)
         {
-            _currentFacing = clockwise
-                ? (Face)(((int)_currentFacing + 1) % 4)
-                : (Face)(((int)_currentFacing + 3) % 4);
+            // Define counter-clockwise rotation order: Front → Left → Back → Right
+            Face[] directions = { Face.Front, Face.Left, Face.Back, Face.Right };
+            int currentIndex = Array.IndexOf(directions, _currentFacing);
 
-            switch (_currentFacing)
-            {
-                case Face.Back:
-                    SetAvatarFacing(Face.Back);
-                    break;
-                case Face.Right:
-                    SetAvatarFacing(Face.Right);
-                    break;
-                case Face.Front:
-                    SetAvatarFacing(Face.Front);
-                    break;
-                case Face.Left:
-                    SetAvatarFacing(Face.Left);
-                    break;
-            }
+            // To rotate right (which is counter-clockwise in your case), move forward in the array
+            int newIndex = (currentIndex + (clockwise ? 1 : -1) + directions.Length) % directions.Length;
+            SetAvatarFacing(directions[newIndex]);
         }
 
         private void SetAvatarFacing(Face face)
@@ -170,6 +155,7 @@ namespace Controller
             if (avatarScript != null)
             {
                 avatarScript.RenderFace(face);
+                _currentFacing = face;
             }
         }
 

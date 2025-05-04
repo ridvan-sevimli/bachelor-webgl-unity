@@ -12,8 +12,8 @@ namespace Player
 
         private MovementQueueManager Queue => gameLogicManager.MovementQueue;
 
-        // public void hoch() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Up));
-        // public void runter() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Down));
+        //public void hoch() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Up));
+        //public void runter() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Down));
         // public void links() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Left));
         // public void rechts() => Queue.Enqueue(() => gameLogicManager.MoveAvatar(Move.Right));
 
