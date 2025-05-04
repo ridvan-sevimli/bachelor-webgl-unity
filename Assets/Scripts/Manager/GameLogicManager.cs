@@ -9,6 +9,7 @@ using Config;
 using LuaHardwire;
 using Controller;
 using Factory;
+using WebCalls;
 
 namespace Manager
 {
@@ -84,6 +85,17 @@ namespace Manager
             }
 
             GameController?.MoveAvatar(move);
+            
+            // Call OnSuccess()
+            if (_tilemap.WorldToCell(_avatar.position) == endCell)
+            {
+                WebGLCalls webGLCalls =  GetComponent<WebGLCalls>();
+                webGLCalls.TriggerSuccess();
+                if (webGLCalls != null)
+                {
+                    webGLCalls.TriggerSuccess();
+                }
+            }
         }
         
         private void TeleportAvatarToStart()
