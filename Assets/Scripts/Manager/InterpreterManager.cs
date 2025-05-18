@@ -27,12 +27,6 @@ namespace Manager
             robo = ScriptableObject.CreateInstance<Robo>();
 
             _scriptEngine.Globals.Set(GameConfig.Lua.Globals.Robo, UserData.Create(robo));
-
-            _scriptEngine.Globals["nachVorne"] = (System.Action)(() => robo.nachVorne());
-            _scriptEngine.Globals["nachHinten"] = (System.Action)(() => robo.nachHinten());
-            _scriptEngine.Globals["imUhrzeigersinnDrehen"] = (System.Action)(() => robo.imUhrzeigersinnDrehen());
-            _scriptEngine.Globals["gegenUhrzeigersinnDrehen"] = (System.Action)(() => robo.gegenUhrzeigersinnDrehen());
-            _scriptEngine.Globals["istWegFrei"] = (System.Func<bool>)(() => robo.istWegFrei());
         }
 
         public void ExecuteCode(string code)
