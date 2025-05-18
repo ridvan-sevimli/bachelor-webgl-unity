@@ -37,8 +37,9 @@ namespace Manager
 
         public void ExecuteCode(string code)
         {
+            robo.InitializeSimulation();
             _scriptEngine.DoString(code);
-            robo.ExecuteQueue(); // ✅ this line makes Robo actually move
+            robo.PlaySimulatedPath();
         }
 
 #if UNITY_EDITOR

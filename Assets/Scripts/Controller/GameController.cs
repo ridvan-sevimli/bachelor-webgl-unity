@@ -14,11 +14,11 @@ namespace Controller
     {
         private Transform _avatar;
         private Tilemap _tilemap;
-        private Vector3Int _avatarCell;
+        public Vector3Int _avatarCell;
         private Quaternion _targetRotation;
         private Vector3Int _directionVector;
-        private HashSet<Vector3Int> _blockedCells;
-        private Face _currentFacing = GameConfig.Avatar.DefaultFacing;
+        private HashSet<Vector3Int> _blockedCells; 
+        public Face _currentFacing = GameConfig.Avatar.DefaultFacing;
 
         public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
         {
@@ -90,7 +90,7 @@ namespace Controller
             _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
         }
 
-        private Vector3Int GetMoveVector(Face facing, bool forward = true)
+        public Vector3Int GetMoveVector(Face facing, bool forward = true)
         {
             Vector3Int vector = facing switch
             {
@@ -103,7 +103,7 @@ namespace Controller
             return forward ? vector : -vector;
         }
         
-        private void RotateFacing(bool clockwise)
+        public void RotateFacing(bool clockwise)
         {
             // Define counter-clockwise rotation order: Front → Left → Back → Right
             Face[] directions = { Face.Front, Face.Left, Face.Back, Face.Right };
@@ -114,7 +114,7 @@ namespace Controller
             SetAvatarFacing(directions[newIndex]);
         }
 
-        private void SetAvatarFacing(Face face)
+        public void SetAvatarFacing(Face face)
         {
             Avatar avatarScript = _avatar.GetComponent<Avatar>();
             if (avatarScript != null)
