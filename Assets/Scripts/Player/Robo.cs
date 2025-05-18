@@ -34,7 +34,7 @@ namespace Player
 
         public void nachVorne()
         {
-            Vector3Int next = simulatedCell + GetMoveVector(simulatedFacing);
+            Vector3Int next = simulatedCell + controller.GetMoveVector(simulatedFacing);
             if (!IsBlocked(next))
             {
                 simulatedCell = next;
@@ -48,7 +48,7 @@ namespace Player
 
         public void nachHinten()
         {
-            Vector3Int next = simulatedCell - GetMoveVector(simulatedFacing);
+            Vector3Int next = simulatedCell - controller.GetMoveVector(simulatedFacing);
             if (!IsBlocked(next))
             {
                 simulatedCell = next;
@@ -74,7 +74,7 @@ namespace Player
 
         public bool istWegFrei()
         {
-            Vector3Int next = simulatedCell + GetMoveVector(simulatedFacing);
+            Vector3Int next = simulatedCell + controller.GetMoveVector(simulatedFacing);
             return !IsBlocked(next);
         }
 
@@ -82,19 +82,7 @@ namespace Player
         {
             return gameLogicManager.BlockedCells.Contains(cell);
         }
-
-        public Vector3Int GetMoveVector(Face facing, bool forward = true)
-        {
-            Vector3Int vector = facing switch
-            {
-                Face.Front => Vector3Int.down,
-                Face.Right => Vector3Int.right,
-                Face.Back => Vector3Int.up,
-                Face.Left => Vector3Int.left,
-                _ => Vector3Int.zero
-            };
-            return forward ? vector : -vector;
-        }
+        
         
         public Face RotateFacing(Face current, bool clockwise)
         {
