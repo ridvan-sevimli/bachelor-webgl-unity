@@ -104,14 +104,14 @@ ${
 					},
 				},
 			},
-			canMoveForward = ${
+			istWegFrei = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "canMoveForward",
+				name = "istWegFrei",
 				decltype = "Player.Robo",
 				overloads = ${
 					[1] = ${
 						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "canMoveForward",
+						name = "istWegFrei",
 						ctor = false,
 						special = false,
 						visibility = "public",

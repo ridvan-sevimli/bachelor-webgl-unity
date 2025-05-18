@@ -32,7 +32,7 @@ namespace Manager
             _scriptEngine.Globals["nachHinten"] = (System.Action)(() => robo.nachHinten());
             _scriptEngine.Globals["imUhrzeigersinnDrehen"] = (System.Action)(() => robo.imUhrzeigersinnDrehen());
             _scriptEngine.Globals["gegenUhrzeigersinnDrehen"] = (System.Action)(() => robo.gegenUhrzeigersinnDrehen());
-            _scriptEngine.Globals["canMoveForward"] = (System.Func<bool>)(() => robo.canMoveForward());
+            _scriptEngine.Globals["istWegFrei"] = (System.Func<bool>)(() => robo.istWegFrei());
         }
 
         public void ExecuteCode(string code)

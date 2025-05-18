@@ -39,7 +39,7 @@ namespace Player
             moveQueue.Add(Move.RotateLeft);
         }
 
-        public bool canMoveForward()
+        public bool istWegFrei()
         {
             return !controller.IsCellInFrontBlocked();
         }
