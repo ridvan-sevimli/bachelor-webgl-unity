@@ -289,6 +289,7 @@ namespace Manager
         public void OnReset()
         {
             TeleportAvatarToStart();
+            _movementQueue.ResetQueue();
         }
 
         public void OnRun(string code)

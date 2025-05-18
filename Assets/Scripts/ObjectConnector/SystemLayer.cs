@@ -10,7 +10,7 @@ namespace ObjectConnector
             GameLogicManager.Instance.RegisterSystemLayer(this.gameObject);
             MakeInvisible();
         }
-        
+
         private void MakeInvisible()
         {
             Renderer[] renderers = GetComponentsInChildren<Renderer>();

@@ -20,6 +20,13 @@ namespace Manager
                 StartCoroutine(ProcessQueue());
         }
 
+        public void ResetQueue()
+        {
+            StopAllCoroutines();
+            _moveQueue.Clear();
+            _isProcessing = false;
+        }
+
         private IEnumerator ProcessQueue()
         {
             _isProcessing = true;
