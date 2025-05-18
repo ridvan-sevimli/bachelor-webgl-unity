@@ -165,7 +165,7 @@ namespace Manager
             });
         }
 
-        private static void RenderAllTilemapLayers(Grid gridRoot)
+        private void RenderAllTilemapLayers(Grid gridRoot)
         {
             Tilemap[] tilemaps = gridRoot.GetComponentsInChildren<Tilemap>();
 
@@ -174,7 +174,15 @@ namespace Manager
                 TilemapRenderer renderer = tm.GetComponent<TilemapRenderer>();
                 if (renderer != null)
                 {
-                    renderer.enabled = true;
+                    // Wenn dies der _systemLayer ist, verwende showSystemLayer
+                    if (tm.gameObject == _systemLayer)
+                    {
+                        renderer.enabled = showSystemLayer;
+                    }
+                    else
+                    {
+                        renderer.enabled = true;
+                    }
                 }
             }
         }
@@ -281,6 +289,7 @@ namespace Manager
         public void OnReset()
         {
             TeleportAvatarToStart();
+            _movementQueue.ResetQueue();
         }
 
         public void OnRun(string code)
