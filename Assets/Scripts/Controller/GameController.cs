@@ -14,11 +14,14 @@ namespace Controller
     {
         private Transform _avatar;
         private Tilemap _tilemap;
-        public Vector3Int _avatarCell;
+        private Vector3Int _avatarCell;
         private Quaternion _targetRotation;
         private Vector3Int _directionVector;
         private HashSet<Vector3Int> _blockedCells; 
-        public Face _currentFacing = GameConfig.Avatar.DefaultFacing;
+        private Face _currentFacing = GameConfig.Avatar.DefaultFacing;
+        
+        public Vector3Int AvatarCell => _avatarCell;
+        public Face CurrentFacing => _currentFacing;
 
         public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
         {
@@ -27,6 +30,7 @@ namespace Controller
             _blockedCells = blockedCells;
             _avatarCell = tilemap.WorldToCell(avatar.position);
         }
+        
 
         public void TeleportAvatar(Vector3Int targetCell)
         {
@@ -41,55 +45,7 @@ namespace Controller
             _avatarCell = targetCell;
             _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
         }
-
-        public void MoveAvatar(Move move)
-        {
-            if (_avatar == null || _tilemap == null)
-            {
-                Debug.LogWarning("GameController not initialized yet.");
-                return;
-            }
-
-
-            switch (move)
-            {
-                case Move.RotateRight:
-                    RotateFacing(true);
-                    return;
-
-                case Move.RotateLeft:
-                    RotateFacing(false);
-                    return;
-
-                case Move.Forward:
-                    MoveRelative(true);
-                    return;
-
-                case Move.Backward:
-                    MoveRelative(false);
-                    return;
-
-                default:
-                    Debug.LogWarning($"Unknown direction command: '{move.ToStringValue()}'");
-                    return;
-            }
-        }
-
-        private void MoveRelative(bool forward)
-        {
-            Vector3Int moveVector = GetMoveVector(_currentFacing, forward);
-            Vector3Int targetCell = _avatarCell + moveVector;
-
-            if (_blockedCells != null && _blockedCells.Contains(targetCell))
-            {
-                Debug.Log($"Movement blocked at: {targetCell}");
-                return;
-            }
-
-            _avatarCell = targetCell;
-            _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
-        }
-
+        
         public Vector3Int GetMoveVector(Face facing, bool forward = true)
         {
             Vector3Int vector = facing switch
@@ -103,15 +59,15 @@ namespace Controller
             return forward ? vector : -vector;
         }
         
-        public void RotateFacing(bool clockwise)
+        public Face RotateFacing(Face current, bool clockwise)
         {
             // Define counter-clockwise rotation order: Front → Left → Back → Right
             Face[] directions = { Face.Front, Face.Left, Face.Back, Face.Right };
-            int currentIndex = Array.IndexOf(directions, _currentFacing);
+            int currentIndex = Array.IndexOf(directions,current);
 
             // To rotate right (which is counter-clockwise in your case), move forward in the array
             int newIndex = (currentIndex + (clockwise ? 1 : -1) + directions.Length) % directions.Length;
-            SetAvatarFacing(directions[newIndex]);
+            return directions[newIndex];
         }
 
         public void SetAvatarFacing(Face face)

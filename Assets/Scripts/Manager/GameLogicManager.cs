@@ -83,8 +83,7 @@ namespace Manager
                 Debug.LogWarning("MoveAvatarFromJS called before system ready.");
                 return;
             }
-
-            GameController?.MoveAvatar(move);
+            
             
             // Call OnSuccess()
             if (_tilemap.WorldToCell(_avatar.position) == endCell)

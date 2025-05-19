@@ -26,8 +26,8 @@ namespace Player
                 return;
             }
 
-            simulatedCell = controller._avatarCell;
-            simulatedFacing = controller._currentFacing;
+            simulatedCell = controller.AvatarCell;
+            simulatedFacing = controller.CurrentFacing;
             simulatedPath.Clear();
             simulatedPath.Add((simulatedCell, simulatedFacing));
         }
@@ -62,13 +62,13 @@ namespace Player
 
         public void imUhrzeigersinnDrehen()
         {
-            simulatedFacing = RotateFacing(simulatedFacing, true);
+            simulatedFacing = controller.RotateFacing(simulatedFacing, true);
             simulatedPath.Add((simulatedCell, simulatedFacing));
         }
 
         public void gegenUhrzeigersinnDrehen()
         {
-            simulatedFacing = RotateFacing(simulatedFacing, false);
+            simulatedFacing = controller.RotateFacing(simulatedFacing, false);
             simulatedPath.Add((simulatedCell, simulatedFacing));
         }
 
@@ -83,18 +83,6 @@ namespace Player
             return gameLogicManager.BlockedCells.Contains(cell);
         }
         
-        
-        public Face RotateFacing(Face current, bool clockwise)
-        {
-            // Define counter-clockwise rotation order: Front → Left → Back → Right
-            Face[] directions = { Face.Front, Face.Left, Face.Back, Face.Right };
-            int currentIndex = Array.IndexOf(directions,current);
-
-            // To rotate right (which is counter-clockwise in your case), move forward in the array
-            int newIndex = (currentIndex + (clockwise ? 1 : -1) + directions.Length) % directions.Length;
-            return directions[newIndex];
-        }
-
         public List<(Vector3Int, Face)> GetSimulatedPath()
         {
             return simulatedPath;
