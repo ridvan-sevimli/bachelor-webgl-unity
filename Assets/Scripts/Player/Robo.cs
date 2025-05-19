@@ -29,19 +29,11 @@ namespace Player
         
         public List<(Vector3Int, Face)> GetSimulatedPath() => controller.GetSimulationPath();
 
-        public void PlaySimulatedPath()
-        {
-            gameLogicManager.StartCoroutine(PlaySimulation(controller.GetSimulationPath()));
+        public  void PlaySimulatedPath()
+        { 
+            gameLogicManager.PlaySimulatedPath();
         }
 
-        private System.Collections.IEnumerator PlaySimulation(List<(Vector3Int, Face)> path)
-        {
-            foreach (var (cell, face) in path)
-            {
-                controller.TeleportAvatar(cell);
-                controller.SetAvatarFacing(face);
-                yield return new WaitForSeconds(0.5f);
-            }
-        }
+
     }
 }

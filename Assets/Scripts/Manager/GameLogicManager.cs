@@ -107,6 +107,11 @@ namespace Manager
             GameController?.TeleportAvatar(target);
         }
         
+        public void PlaySimulatedPath()
+        { 
+            StartCoroutine(GameController.PlaySimulation(GameController.GetSimulationPath()));
+        }
+        
         public bool ScanFront()
         {
             if (this.GameController == null)

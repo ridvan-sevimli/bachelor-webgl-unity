@@ -136,6 +136,16 @@ namespace Controller
             return _blockedCells.Contains(cell);
         }
         
+        public System.Collections.IEnumerator PlaySimulation(List<(Vector3Int, Face)> path)
+        {
+            foreach (var (cell, face) in path)
+            {
+                TeleportAvatar(cell);
+                SetAvatarFacing(face);
+                yield return new WaitForSeconds(0.5f);
+            }
+        }
+        
         public bool istWegFrei()
         {
             if (simulator == null) return false;
