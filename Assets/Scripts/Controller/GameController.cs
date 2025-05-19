@@ -70,19 +70,19 @@ namespace Controller
             switch (move)
             {
                 case Move.RotateRight:
-                   // imUhrzeigersinnDrehen();
+                    RotateCounterClockwise();
                     return;
 
                 case Move.RotateLeft:
-                   // gegenUhrzeigersinnDrehen();
+                    RotateClockwise();
                     return;
 
                 case Move.Forward:
-                    //MoveForward();
+                    MoveForward();
                     return;
 
                 case Move.Backward:
-                    //MoveBackward();
+                    MoveBackward();
                     return;
                 
                 default:
@@ -91,7 +91,7 @@ namespace Controller
             }
         }
         
-        public void MoveForward()
+        private void MoveForward()
         {
             Vector3Int next = simulator.Cell + GetMoveVector(simulator.Facing);
             if (!IsBlocked(next))
@@ -105,7 +105,7 @@ namespace Controller
             }
         }
 
-        public void MoveBackward()
+        private void MoveBackward()
         {
             Vector3Int next = simulator.Cell - GetMoveVector(simulator.Facing);
             if (!IsBlocked(next))
@@ -119,13 +119,13 @@ namespace Controller
             }
         }
         
-        public void imUhrzeigersinnDrehen()
+        private void RotateClockwise()
         {
             simulator.Facing = RotateFacing(simulator.Facing, true);
             simulator.AddStep();
         }
         
-        public void gegenUhrzeigersinnDrehen()
+        private void RotateCounterClockwise()
         {
             simulator.Facing = RotateFacing(simulator.Facing, false);
             simulator.AddStep();

@@ -21,10 +21,10 @@ namespace Player
             controller.InitializeSimulation();
         }
         
-        public void nachVorne() =>  controller.MoveForward();
-        public void nachHinten() => controller.MoveBackward();
-        public void imUhrzeigersinnDrehen() => controller.imUhrzeigersinnDrehen();
-        public void gegenUhrzeigersinnDrehen() => controller.gegenUhrzeigersinnDrehen();
+        public void nachVorne() =>  controller.MoveAvatar(Move.Forward);
+        public void nachHinten() => controller.MoveAvatar(Move.Backward);
+        public void imUhrzeigersinnDrehen() => controller.MoveAvatar(Move.RotateLeft);
+        public void gegenUhrzeigersinnDrehen() => controller.MoveAvatar(Move.RotateRight);
         public bool istWegFrei()  => controller.istWegFrei();
         
         public List<(Vector3Int, Face)> GetSimulatedPath() => controller.GetSimulationPath();
