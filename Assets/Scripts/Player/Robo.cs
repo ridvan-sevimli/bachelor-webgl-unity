@@ -13,30 +13,25 @@ namespace Player
     {
         private GameLogicManager gameLogicManager => GameLogicManager.Instance;
         private GameController controller => gameLogicManager.GameController;
-        private Simulator simulator;
+
 
         
         public void InitializeSimulation()
         {
-            simulator = new Simulator
-            {
-                Cell = controller.AvatarCell,
-                Facing = controller.CurrentFacing
-            };
-            simulator.AddStep();
+            controller.InitializeSimulation();
         }
         
-        public void nachVorne() =>  controller.MoveForward(simulator);
-        public void nachHinten() => controller.MoveBackward(simulator);
-        public void imUhrzeigersinnDrehen() => controller.imUhrzeigersinnDrehen(simulator);
-        public void gegenUhrzeigersinnDrehen() => controller.gegenUhrzeigersinnDrehen(simulator);
-        public bool istWegFrei()  => controller.istWegFrei(simulator);
+        public void nachVorne() =>  controller.MoveForward();
+        public void nachHinten() => controller.MoveBackward();
+        public void imUhrzeigersinnDrehen() => controller.imUhrzeigersinnDrehen();
+        public void gegenUhrzeigersinnDrehen() => controller.gegenUhrzeigersinnDrehen();
+        public bool istWegFrei()  => controller.istWegFrei();
         
-        public List<(Vector3Int, Face)> GetSimulatedPath() => simulator.Path;
+        public List<(Vector3Int, Face)> GetSimulatedPath() => controller.GetSimulationPath();
 
         public void PlaySimulatedPath()
         {
-            gameLogicManager.StartCoroutine(PlaySimulation(simulator.Path));
+            gameLogicManager.StartCoroutine(PlaySimulation(controller.GetSimulationPath()));
         }
 
         private System.Collections.IEnumerator PlaySimulation(List<(Vector3Int, Face)> path)

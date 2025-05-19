@@ -22,13 +22,25 @@ namespace Controller
         
         public Vector3Int AvatarCell => _avatarCell;
         public Face CurrentFacing => _currentFacing;
-
+        
+        private Simulator simulator;
+        
         public void Initialize(Transform avatar, Tilemap tilemap, HashSet<Vector3Int> blockedCells)
         {
             _avatar = avatar;
             _tilemap = tilemap;
             _blockedCells = blockedCells;
             _avatarCell = tilemap.WorldToCell(avatar.position);
+        }
+        
+        public void InitializeSimulation()
+        {
+            simulator = new Simulator
+            {
+                Cell = AvatarCell,
+                Facing = CurrentFacing
+            };
+            simulator.AddStep();
         }
         
 
@@ -79,13 +91,13 @@ namespace Controller
             }
         }
         
-        public void MoveForward(Simulator sim)
+        public void MoveForward()
         {
-            Vector3Int next = sim.Cell + GetMoveVector(sim.Facing);
+            Vector3Int next = simulator.Cell + GetMoveVector(simulator.Facing);
             if (!IsBlocked(next))
             {
-                sim.Cell = next;
-                sim.AddStep();
+                simulator.Cell = next;
+                simulator.AddStep();
             }
             else
             {
@@ -93,13 +105,13 @@ namespace Controller
             }
         }
 
-        public void MoveBackward(Simulator sim)
+        public void MoveBackward()
         {
-            Vector3Int next = sim.Cell - GetMoveVector(sim.Facing);
+            Vector3Int next = simulator.Cell - GetMoveVector(simulator.Facing);
             if (!IsBlocked(next))
             {
-                sim.Cell = next;
-                sim.AddStep();
+                simulator.Cell = next;
+                simulator.AddStep();
             }
             else
             {
@@ -107,16 +119,16 @@ namespace Controller
             }
         }
         
-        public void imUhrzeigersinnDrehen(Simulator sim)
+        public void imUhrzeigersinnDrehen()
         {
-            sim.Facing = RotateFacing(sim.Facing, true);
-            sim.AddStep();
+            simulator.Facing = RotateFacing(simulator.Facing, true);
+            simulator.AddStep();
         }
         
-        public void gegenUhrzeigersinnDrehen(Simulator sim)
+        public void gegenUhrzeigersinnDrehen()
         {
-            sim.Facing = RotateFacing(sim.Facing, false);
-            sim.AddStep();
+            simulator.Facing = RotateFacing(simulator.Facing, false);
+            simulator.AddStep();
         }
         
         private bool IsBlocked(Vector3Int cell)
@@ -124,14 +136,19 @@ namespace Controller
             return _blockedCells.Contains(cell);
         }
         
-        public bool istWegFrei(Simulator sim)
+        public bool istWegFrei()
         {
-            if (sim == null) return false;
+            if (simulator == null) return false;
 
-            Vector3Int next = sim.Cell + GetMoveVector(sim.Facing);
+            Vector3Int next = simulator.Cell + GetMoveVector(simulator.Facing);
             return !IsBlocked(next);
         }
-        
+
+        public List<(Vector3Int, Face)> GetSimulationPath()
+        {
+            return simulator.Path;
+        }
+
         public Vector3Int GetMoveVector(Face facing, bool forward = true)
         {
             Vector3Int vector = facing switch
