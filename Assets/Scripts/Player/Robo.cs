@@ -13,68 +13,44 @@ namespace Player
     {
         private GameLogicManager gameLogicManager => GameLogicManager.Instance;
         private GameController controller => gameLogicManager.GameController;
+        private Simulator simulator;
 
-        private Vector3Int simulatedCell;
-        private Face simulatedFacing;
-        private List<(Vector3Int, Face)> simulatedPath = new();
-
+        
         public void InitializeSimulation()
         {
-            if (controller == null)
+            simulator = new Simulator
             {
-                Debug.LogError("GameController not available during simulation init.");
-                return;
-            }
-
-            simulatedCell = controller.AvatarCell;
-            simulatedFacing = controller.CurrentFacing;
-            simulatedPath.Clear();
-            simulatedPath.Add((simulatedCell, simulatedFacing));
+                Cell = controller.AvatarCell,
+                Facing = controller.CurrentFacing
+            };
+            simulator.AddStep();
         }
-
+        
         public void nachVorne()
         {
-            Vector3Int next = simulatedCell + controller.GetMoveVector(simulatedFacing);
-            if (!IsBlocked(next))
-            {
-                simulatedCell = next;
-                simulatedPath.Add((simulatedCell, simulatedFacing));
-            }
-            else
-            {
-                Debug.Log("Blocked: Cannot move forward.");
-            }
+            controller.MoveForward(simulator, IsBlocked);
         }
 
         public void nachHinten()
         {
-            Vector3Int next = simulatedCell - controller.GetMoveVector(simulatedFacing);
-            if (!IsBlocked(next))
-            {
-                simulatedCell = next;
-                simulatedPath.Add((simulatedCell, simulatedFacing));
-            }
-            else
-            {
-                Debug.Log("Blocked: Cannot move backward.");
-            }
+            controller.MoveBackward(simulator, IsBlocked);
         }
 
         public void imUhrzeigersinnDrehen()
         {
-            simulatedFacing = controller.RotateFacing(simulatedFacing, true);
-            simulatedPath.Add((simulatedCell, simulatedFacing));
+            controller.imUhrzeigersinnDrehen(simulator);
         }
 
         public void gegenUhrzeigersinnDrehen()
         {
-            simulatedFacing = controller.RotateFacing(simulatedFacing, false);
-            simulatedPath.Add((simulatedCell, simulatedFacing));
+            controller.gegenUhrzeigersinnDrehen(simulator);
         }
 
         public bool istWegFrei()
         {
-            Vector3Int next = simulatedCell + controller.GetMoveVector(simulatedFacing);
+            if (simulator == null) return false;
+
+            Vector3Int next = simulator.Cell + controller.GetMoveVector(simulator.Facing);
             return !IsBlocked(next);
         }
 
@@ -83,19 +59,16 @@ namespace Player
             return gameLogicManager.BlockedCells.Contains(cell);
         }
         
-        public List<(Vector3Int, Face)> GetSimulatedPath()
-        {
-            return simulatedPath;
-        }
+        public List<(Vector3Int, Face)> GetSimulatedPath() => simulator.Path;
 
         public void PlaySimulatedPath()
         {
-            gameLogicManager.StartCoroutine(PlaySimulation());
+            gameLogicManager.StartCoroutine(PlaySimulation(simulator.Path));
         }
 
-        private System.Collections.IEnumerator PlaySimulation()
+        private System.Collections.IEnumerator PlaySimulation(List<(Vector3Int, Face)> path)
         {
-            foreach (var (cell, face) in simulatedPath)
+            foreach (var (cell, face) in path)
             {
                 controller.TeleportAvatar(cell);
                 controller.SetAvatarFacing(face);

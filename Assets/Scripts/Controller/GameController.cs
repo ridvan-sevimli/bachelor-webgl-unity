@@ -46,6 +46,79 @@ namespace Controller
             _avatar.position = _tilemap.GetCellCenterWorld(targetCell);
         }
         
+        public void MoveAvatar(Move move)
+        {
+            if (_avatar == null || _tilemap == null)
+            {
+                Debug.LogWarning("GameController not initialized yet.");
+                return;
+            }
+
+
+            switch (move)
+            {
+                case Move.RotateRight:
+                   // imUhrzeigersinnDrehen();
+                    return;
+
+                case Move.RotateLeft:
+                   // gegenUhrzeigersinnDrehen();
+                    return;
+
+                case Move.Forward:
+                    //MoveForward();
+                    return;
+
+                case Move.Backward:
+                    //MoveBackward();
+                    return;
+                
+                default:
+                    Debug.LogWarning($"Unknown direction command: '{move.ToStringValue()}'");
+                    return;
+            }
+        }
+        
+        public void MoveForward(Simulator sim, Func<Vector3Int, bool> isBlocked)
+        {
+            Vector3Int next = sim.Cell + GetMoveVector(sim.Facing);
+            if (!isBlocked(next))
+            {
+                sim.Cell = next;
+                sim.AddStep();
+            }
+            else
+            {
+                Debug.Log("Blocked: Cannot move forward.");
+            }
+        }
+
+        public void MoveBackward(Simulator sim, Func<Vector3Int, bool> isBlocked)
+        {
+            Vector3Int next = sim.Cell - GetMoveVector(sim.Facing);
+            if (!isBlocked(next))
+            {
+                sim.Cell = next;
+                sim.AddStep();
+            }
+            else
+            {
+                Debug.Log("Blocked: Cannot move backward.");
+            }
+        }
+        
+        public void imUhrzeigersinnDrehen(Simulator sim)
+        {
+            sim.Facing = RotateFacing(sim.Facing, true);
+            sim.AddStep();
+        }
+        
+        public void gegenUhrzeigersinnDrehen(Simulator sim)
+        {
+            sim.Facing = RotateFacing(sim.Facing, false);
+            sim.AddStep();
+        }
+        
         public Vector3Int GetMoveVector(Face facing, bool forward = true)
         {
             Vector3Int vector = facing switch
