@@ -26,38 +26,11 @@ namespace Player
             simulator.AddStep();
         }
         
-        public void nachVorne()
-        {
-            controller.MoveForward(simulator, IsBlocked);
-        }
-
-        public void nachHinten()
-        {
-            controller.MoveBackward(simulator, IsBlocked);
-        }
-
-        public void imUhrzeigersinnDrehen()
-        {
-            controller.imUhrzeigersinnDrehen(simulator);
-        }
-
-        public void gegenUhrzeigersinnDrehen()
-        {
-            controller.gegenUhrzeigersinnDrehen(simulator);
-        }
-
-        public bool istWegFrei()
-        {
-            if (simulator == null) return false;
-
-            Vector3Int next = simulator.Cell + controller.GetMoveVector(simulator.Facing);
-            return !IsBlocked(next);
-        }
-
-        private bool IsBlocked(Vector3Int cell)
-        {
-            return gameLogicManager.BlockedCells.Contains(cell);
-        }
+        public void nachVorne() =>  controller.MoveForward(simulator);
+        public void nachHinten() => controller.MoveBackward(simulator);
+        public void imUhrzeigersinnDrehen() => controller.imUhrzeigersinnDrehen(simulator);
+        public void gegenUhrzeigersinnDrehen() => controller.gegenUhrzeigersinnDrehen(simulator);
+        public bool istWegFrei()  => controller.istWegFrei(simulator);
         
         public List<(Vector3Int, Face)> GetSimulatedPath() => simulator.Path;
 

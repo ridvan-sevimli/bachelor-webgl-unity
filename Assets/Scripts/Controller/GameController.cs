@@ -79,10 +79,10 @@ namespace Controller
             }
         }
         
-        public void MoveForward(Simulator sim, Func<Vector3Int, bool> isBlocked)
+        public void MoveForward(Simulator sim)
         {
             Vector3Int next = sim.Cell + GetMoveVector(sim.Facing);
-            if (!isBlocked(next))
+            if (!IsBlocked(next))
             {
                 sim.Cell = next;
                 sim.AddStep();
@@ -93,10 +93,10 @@ namespace Controller
             }
         }
 
-        public void MoveBackward(Simulator sim, Func<Vector3Int, bool> isBlocked)
+        public void MoveBackward(Simulator sim)
         {
             Vector3Int next = sim.Cell - GetMoveVector(sim.Facing);
-            if (!isBlocked(next))
+            if (!IsBlocked(next))
             {
                 sim.Cell = next;
                 sim.AddStep();
@@ -117,6 +117,19 @@ namespace Controller
         {
             sim.Facing = RotateFacing(sim.Facing, false);
             sim.AddStep();
+        }
+        
+        private bool IsBlocked(Vector3Int cell)
+        {
+            return _blockedCells.Contains(cell);
+        }
+        
+        public bool istWegFrei(Simulator sim)
+        {
+            if (sim == null) return false;
+
+            Vector3Int next = sim.Cell + GetMoveVector(sim.Facing);
+            return !IsBlocked(next);
         }
         
         public Vector3Int GetMoveVector(Face facing, bool forward = true)
