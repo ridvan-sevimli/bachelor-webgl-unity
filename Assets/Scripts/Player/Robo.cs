@@ -19,7 +19,6 @@ namespace Player
         public void imUhrzeigersinnDrehen() => controller.MoveAvatar(Move.RotateLeft);
         public void gegenUhrzeigersinnDrehen() => controller.MoveAvatar(Move.RotateRight);
         public bool istWegFrei()  => controller.istWegFrei();
-        public List<(Vector3Int, Face)> GetSimulatedPath() => controller.GetSimulationPath();
         public  void PlaySimulatedPath() => gameLogicManager.PlaySimulatedPath();
         
     }

@@ -142,25 +142,6 @@ ${
 					},
 				},
 			},
-			GetSimulatedPath = ${
-				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
-				name = "GetSimulatedPath",
-				decltype = "Player.Robo",
-				overloads = ${
-					[1] = ${
-						class = "MoonSharp.Interpreter.Interop.MethodMemberDescriptor",
-						name = "GetSimulatedPath",
-						ctor = false,
-						special = false,
-						visibility = "public",
-						ret = "System.Collections.Generic.List`1[[System.ValueTuple`2[[UnityEngine.Vector3Int, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[ObjectConnector.Face, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
-						decltype = "Player.Robo",
-						static = false,
-						extension = false,
-						params = ${ },
-					},
-				},
-			},
 			PlaySimulatedPath = ${
 				class = "MoonSharp.Interpreter.Interop.OverloadedMethodMemberDescriptor",
 				name = "PlaySimulatedPath",
