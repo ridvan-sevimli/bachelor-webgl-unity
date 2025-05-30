@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 4764798f782dc41a7836a15d09732df9
-timeCreated: 1475786654
-licenseType: Store
+guid: a26aa2fd2412b9f45bc673d09b08ed6b
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/DataStructs/LinkedListIndex.cs
-  uploadId: 141783

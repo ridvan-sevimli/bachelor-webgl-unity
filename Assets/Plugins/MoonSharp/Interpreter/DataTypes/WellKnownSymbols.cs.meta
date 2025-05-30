@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: e13b2437cd7bb41ffbc4dc15747f72b4
-timeCreated: 1475786656
-licenseType: Store
+guid: 2b833895274b50d4f8581651514f752a
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/DataTypes/WellKnownSymbols.cs
-  uploadId: 141783

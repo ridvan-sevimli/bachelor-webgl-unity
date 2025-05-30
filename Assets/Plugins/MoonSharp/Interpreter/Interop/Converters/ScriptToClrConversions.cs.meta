@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 1ab7d32bef2374608a4029d5dc7d6d0f
-timeCreated: 1476432877
-licenseType: Store
+guid: 23302c77bddb95c4590df32fa0774ac9
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Interop/Converters/ScriptToClrConversions.cs
-  uploadId: 141783

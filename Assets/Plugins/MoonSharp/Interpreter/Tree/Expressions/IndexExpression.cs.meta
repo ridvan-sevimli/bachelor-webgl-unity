@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: ddb1f940605694b16a3484b5ff7efdfb
-timeCreated: 1475786656
-licenseType: Store
+guid: c019eb59bf7059242a44ac671a904c35
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Expressions/IndexExpression.cs
-  uploadId: 141783

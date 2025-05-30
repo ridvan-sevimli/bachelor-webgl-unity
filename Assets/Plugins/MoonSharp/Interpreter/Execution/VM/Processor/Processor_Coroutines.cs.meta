@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: aaa97e004216b41329c5edcecff9dd06
-timeCreated: 1475786655
-licenseType: Store
+guid: 3603e2b9f9e6fcd4a8c7f61573260aa6
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/VM/Processor/Processor_Coroutines.cs
-  uploadId: 141783

@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 46a92da4c9cb74156b884a2747c47d18
-timeCreated: 1475786654
-licenseType: Store
+guid: c1719a9c936aaa24a9a5c44e4e8443b3
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/DataTypes/YieldRequest.cs
-  uploadId: 141783

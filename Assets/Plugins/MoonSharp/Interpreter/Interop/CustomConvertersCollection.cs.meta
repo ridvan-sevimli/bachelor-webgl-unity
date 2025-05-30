@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 5fbaa0e2934334bdaa46819569766141
-timeCreated: 1475786654
-licenseType: Store
+guid: 598c3c73a42e8bc4392f7a78deecd08e
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Interop/CustomConvertersCollection.cs
-  uploadId: 141783

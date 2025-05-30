@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 42fdf5ae14c55483cbc6624a805b54d6
-timeCreated: 1475786653
-licenseType: Store
+guid: 389a15cff3572914eaf915adcd388797
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Statements/ForEachLoopStatement.cs
-  uploadId: 141783

@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 878e867c5978449e69be8ab4ea0dcfd3
-timeCreated: 1475786654
-licenseType: Store
+guid: fb47106204a96f74c88a7b64f29ae661
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/VM/CallStackItemFlags.cs
-  uploadId: 141783

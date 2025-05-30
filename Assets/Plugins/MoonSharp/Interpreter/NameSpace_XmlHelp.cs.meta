@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: ce2e5bd5d0b2b49fe99dbc8fc4aec9bb
-timeCreated: 1475786655
-licenseType: Store
+guid: 6ca987da6521c9b4788e92ff315bc352
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/NameSpace_XmlHelp.cs
-  uploadId: 141783

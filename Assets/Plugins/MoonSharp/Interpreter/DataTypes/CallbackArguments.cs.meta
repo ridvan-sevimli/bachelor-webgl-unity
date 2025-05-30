@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: a0cb95a447d5e4c3fa38eac099c683f7
-timeCreated: 1475786655
-licenseType: Store
+guid: 01b68593fbe481343a2bb4ad22f9196a
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/DataTypes/CallbackArguments.cs
-  uploadId: 141783

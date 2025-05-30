@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: c160220c9253a4031baa523b549ea9e4
-timeCreated: 1475786655
-licenseType: Store
+guid: f84015b749963ef4899723af790d4ad5
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/CoreLib/CoroutineModule.cs
-  uploadId: 141783

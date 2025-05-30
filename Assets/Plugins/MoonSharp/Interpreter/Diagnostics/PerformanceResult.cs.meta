@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 4a35566b08a4648eb8fc450a2f474ab5
-timeCreated: 1475786654
-licenseType: Store
+guid: ccf6db362352c7d47ba3723746d66d9e
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Diagnostics/PerformanceResult.cs
-  uploadId: 141783

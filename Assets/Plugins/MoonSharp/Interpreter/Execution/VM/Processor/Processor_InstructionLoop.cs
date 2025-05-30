@@ -1361,10 +1361,5 @@ namespace MoonSharp.Interpreter.Execution.VM
 
 			throw ScriptRuntimeException.LoopInIndex();
 		}
-
-
-
-
-
 	}
 }

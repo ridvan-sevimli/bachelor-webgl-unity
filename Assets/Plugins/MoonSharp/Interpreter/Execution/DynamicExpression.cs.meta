@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 5ab0d868f03964a7388078a35f3efc96
-timeCreated: 1475786654
-licenseType: Store
+guid: a94009567df8740499114dd264e69845
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Execution/DynamicExpression.cs
-  uploadId: 141783

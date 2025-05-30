@@ -1,0 +1,25 @@
+using System.Collections.Generic;
+using Controller;
+using UnityEngine;
+using Manager;
+using MoonSharp.Interpreter;
+using ObjectConnector;
+
+namespace Player
+{
+    [MoonSharpUserData]
+    public class Robo : ScriptableObject
+    {
+        private GameLogicManager gameLogicManager => GameLogicManager.Instance;
+        private GameController controller => gameLogicManager.GameController;
+        
+        public void InitializeSimulation() => controller.InitializeSimulation();
+        public void nachVorne() =>  controller.MoveAvatar(Move.Forward);
+        public void nachHinten() => controller.MoveAvatar(Move.Backward);
+        public void imUhrzeigersinnDrehen() => controller.MoveAvatar(Move.RotateLeft);
+        public void gegenUhrzeigersinnDrehen() => controller.MoveAvatar(Move.RotateRight);
+        public bool istWegFrei()  => controller.istWegFrei();
+        public  void PlaySimulatedPath() => gameLogicManager.PlaySimulatedPath();
+        
+    }
+}

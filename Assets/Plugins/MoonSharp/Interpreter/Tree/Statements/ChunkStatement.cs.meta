@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 467e042a564454047a5215038dce40d6
-timeCreated: 1475786654
-licenseType: Store
+guid: b2de77d36e0f0ed4aa7670ff86d602ae
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Statements/ChunkStatement.cs
-  uploadId: 141783

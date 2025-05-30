@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 917ffb77be09c4bc3ad9735a663b7de8
-timeCreated: 1475786655
-licenseType: Store
+guid: bd2a3b979e7b8bd4ea99d9e6d83c9b21
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Expression_.cs
-  uploadId: 141783

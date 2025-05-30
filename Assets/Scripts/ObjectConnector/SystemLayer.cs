@@ -1,11 +1,23 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
-using System.Collections.Generic;
+using Manager;
 
-public class SystemLayer : MonoBehaviour
+namespace ObjectConnector
 {
-    void Awake()
+    public class SystemLayer : MonoBehaviour
     {
-        GameLogicManager.Instance.registerSystemLayer(this.gameObject);
+        void Awake()
+        {
+            GameLogicManager.Instance.RegisterSystemLayer(this.gameObject);
+            MakeInvisible();
+        }
+
+        private void MakeInvisible()
+        {
+            Renderer[] renderers = GetComponentsInChildren<Renderer>();
+            foreach (Renderer renderer in renderers)
+            {
+                renderer.enabled = false;
+            }
+        }
     }
 }

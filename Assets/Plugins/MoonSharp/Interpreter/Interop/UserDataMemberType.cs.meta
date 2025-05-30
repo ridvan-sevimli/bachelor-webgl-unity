@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 4e7d6d5b090694ba99789897e23621e1
-timeCreated: 1475786654
-licenseType: Store
+guid: c8a761252d278fe47a1fe0c4ac211c8a
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Interop/UserDataMemberType.cs
-  uploadId: 141783

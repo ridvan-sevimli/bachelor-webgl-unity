@@ -1,8 +1,7 @@
 fileFormatVersion: 2
-guid: 1e429a1e253ff48d494ae2f4082bf9e5
-timeCreated: 1475786653
-licenseType: Store
+guid: f0e01cf09990b9342b11174617e205fa
 MonoImporter:
+  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
@@ -10,10 +9,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 33776
-  packageName: MoonSharp
-  packageVersion: 2.0.0.1
-  assetPath: Assets/Plugins/MoonSharp/Interpreter/Tree/Expressions/BinaryOperatorExpression.cs
-  uploadId: 141783
