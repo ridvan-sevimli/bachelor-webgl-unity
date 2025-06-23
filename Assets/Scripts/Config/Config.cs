@@ -4,10 +4,6 @@ namespace Config
 {
     public static class GameConfig
     {
-        public static class MovementQueue
-        {
-            public const float CommandDelaySeconds = 1.0f;
-        }
         public static class Lua
         {
             public const string DumpPath = "/Scripts/Hardwire/LuaMethodSignatures.lua";

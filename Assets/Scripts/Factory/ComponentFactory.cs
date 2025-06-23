@@ -49,9 +49,6 @@ namespace Factory
                 case ComponentType.GameController:
                     (component as GameController)?.Initialize(context.Avatar, context.Tilemap, context.BlockedCells);
                     break;
-
-                case ComponentType.MovementQueueManager:
-                    break;
                 
                 default:
                     break;
