@@ -30,8 +30,6 @@ namespace Manager
         private GameObject _systemLayer;
         private Transform _avatar;
         private GameController _gameController;
-        private MovementQueueManager _movementQueue;
-        
         public Tilemap Tilemap => _tilemap;
         public Transform Avatar => _avatar;
         
@@ -40,7 +38,6 @@ namespace Manager
         private Vector3Int endCell = initialVector;
         public HashSet<Vector3Int> BlockedCells = new();
         public GameController GameController => ComponentFactory.Ensure(ref _gameController, ComponentType.GameController, this);
-        public MovementQueueManager MovementQueue => ComponentFactory.Ensure(ref _movementQueue, ComponentType.MovementQueueManager, this);
         private IInterpreter _interpreter;
 
         void Awake()
@@ -293,7 +290,6 @@ namespace Manager
         public void OnReset()
         {
             TeleportAvatarToStart();
-            _movementQueue.ResetQueue();
         }
 
         public void OnRun(string code)

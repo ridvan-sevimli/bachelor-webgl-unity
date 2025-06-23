@@ -3,7 +3,6 @@ namespace Factory
     public enum ComponentType
     { 
         GameController,
-        MovementQueueManager
     }
 
 
@@ -14,7 +13,6 @@ namespace Factory
             return componentType switch
             {
                 ComponentType.GameController => "GameController",
-                ComponentType.MovementQueueManager => "MovementQueueManager",
                 _ => "unknown"
             };
         }
